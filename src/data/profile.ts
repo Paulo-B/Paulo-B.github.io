@@ -46,27 +46,48 @@ export const skills: Skill[] = [
       'Experience with most of the fundamental services like VMs, Vnets, Dns Zones, Private Links, Endpoints, AKS, Container Apps, Functions Apps, etc.',
   },
   {
-    title: 'K8S',
-    logo: '/logos/kubernetes.png',
-    description:
-      'Experience with various flavours of K8s, including Rancher on-prem, EKS and AKS. Managing, creating, administrating clusters.',
-  },
-  {
     title: 'AWS',
     logo: '/logos/aws.svg',
     description:
       'Experience with most of the fundamental services like EC2, ECS, EKS, VPC, ALB, NLB, TGW, Route53, etc.',
   },
   {
-    title: 'Gitlab CI',
-    logo: '/logos/gitlab.png',
-    description: 'Experience with developing complex pipelines and re-usable pipelines',
+    title: 'K8S',
+    logo: '/logos/kubernetes.png',
+    description:
+      'Experience with various flavours of K8s, including Rancher on-prem, EKS and AKS. Managing, creating, administrating clusters.',
   },
   {
-    title: 'Azure Devops',
-    logo: '/logos/azure-devops.png',
+    title: 'GitOps',
+    logo: '/logos/argo.svg',
+    description: 'Continuous delivery to Kubernetes with Argo CD and Flux CD.',
+  },
+  {
+    title: 'CI/CD',
+    logo: '/logos/git.svg',
     description:
-      'Experience with developing complex pipeline and re-usable pipelines. Some experience with classic pipelines and Azure Devops Administration',
+      'Developing complex and re-usable pipelines in GitLab CI, Azure DevOps and GitHub. Some experience with classic pipelines and Azure DevOps administration.',
+  },
+  {
+    title: 'OpenTofu (Terraform)',
+    logo: '/logos/terraform.svg',
+    description: 'Manage infrastructure as Code with Terraform/OpenTofu',
+  },
+  {
+    title: 'Ansible',
+    logo: '/logos/ansible.svg',
+    description: 'Automating server configuration and deployments with reusable playbooks.',
+  },
+  {
+    title: 'Observability',
+    logo: '/logos/prometheus.svg',
+    description: 'Metrics, dashboards and alerting with Prometheus, Grafana and Datadog.',
+  },
+  {
+    title: 'Linux & Windows Server',
+    logo: '/logos/linux.svg',
+    description:
+      'Administering and troubleshooting Linux (RHEL, Gentoo) and Windows Server, including networking and performance issues.',
   },
   {
     title: 'Python',
@@ -83,11 +104,6 @@ export const skills: Skill[] = [
     logo: '/logos/bash.svg',
     description:
       'Experience doing mid complexity scripts. Sincerily, if it gets too complicated I would prefer to use Python for scripting',
-  },
-  {
-    title: 'OpenTofu (Terraform)',
-    logo: '/logos/terraform.svg',
-    description: 'Manage infrastructure as Code with Terraform/OpenTofu',
   },
 ];
 
