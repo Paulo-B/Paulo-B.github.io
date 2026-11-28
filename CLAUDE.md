@@ -1,7 +1,7 @@
 # Paulo Bento's Site — CLAUDE.md
 
 Astro + Tailwind CSS v4 static site with a 16-bit RPG look, deployed to GitHub Pages via GitHub Actions on push to `main`.
-Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
+Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 
 ## Directory Structure
 
