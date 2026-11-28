@@ -45,7 +45,8 @@ const { locations } = Astro.props;
             href={loc.href}
             class="pixel-tab relative text-base text-ink no-underline hover:text-gold-soft lg:text-lg"
           >
-            <span class="cursor cursor-sm absolute top-1/2 right-full mr-1 -translate-y-1/2" aria-hidden="true" />
+            {/* Absolute children are placed from the padding box, so step past the tab's 60px diamond caps. */}
+            <span class="cursor cursor-sm absolute top-1/2 right-[calc(100%+60px)] -translate-y-1/2" aria-hidden="true" />
             {loc.label}
           </a>
         </li>
