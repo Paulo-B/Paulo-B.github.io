@@ -40,7 +40,7 @@ const href = (r: Review) => `/game-reviews/${r.id}/`;
     </ol>
   </Window>
 
-  <div class="md:sticky md:top-6 md:self-start">
+  <div class="flex flex-col [&>*]:flex-1">
     {
       reviews.map((r, i) => (
         <Window as="article" class="catalogue-detail" data-index={i} hidden={i !== 0}>
