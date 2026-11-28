@@ -17,6 +17,14 @@ npm run preview      # serve dist/
 
 Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
+Generated assets (re-run after changing what they depict):
+
+```bash
+python3 scripts/compose-map.py              # homepage world map + sea background tile
+python3 scripts/make-favicon.py             # favicons
+npm run build && scripts/make-og-image.sh   # homepage link-preview image (needs Chrome)
+```
+
 ## Adding a game review
 
 Each review is `src/content/reviews/<game-slug>.md` plus three images. The build fails with a clear
