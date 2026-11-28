@@ -1,5 +1,8 @@
 ---
-// RPG menu: a vertical list of links; the cursor appears next to the hovered/focused/current item.
+// RPG menu: a list of links with one animated cursor — on the hovered/focused item,
+// otherwise on the current item (see `.cursor-menu` in global.css).
+//   direction="vertical"   → stacked list (homepage phone menu, 404)
+//   direction="horizontal" → inline row (main nav in banners); cursor hidden on small screens
 export interface MenuItem {
   label: string;
   href: string;
@@ -7,21 +10,32 @@ export interface MenuItem {
 }
 interface Props {
   items: MenuItem[];
+  direction?: 'vertical' | 'horizontal';
   class?: string;
 }
-const { items, class: className = '' } = Astro.props;
+const { items, direction = 'vertical', class: className = '' } = Astro.props;
+const horizontal = direction === 'horizontal';
 ---
 
-<ul class:list={['cursor-menu menu-list font-pixel text-lg', className]}>
+<ul
+  class:list={[
+    'cursor-menu font-pixel',
+    horizontal ? 'flex flex-wrap items-center gap-x-1 sm:gap-x-3' : 'flex flex-col text-lg',
+    className,
+  ]}
+>
   {
     items.map((item) => (
       <li>
         <a
           href={item.href}
-          class="group flex items-center gap-2 py-1 text-ink no-underline hover:text-gold-soft"
+          class:list={[
+            'flex items-center text-ink no-underline hover:text-gold-soft',
+            horizontal ? 'gap-1 px-1' : 'gap-2 py-1',
+          ]}
           aria-current={item.current ? 'page' : undefined}
         >
-          <span class="cursor cursor-sm" aria-hidden="true" />
+          <span class:list={['cursor cursor-sm', horizontal && 'hidden sm:inline-block']} aria-hidden="true" />
           {item.label}
         </a>
       </li>

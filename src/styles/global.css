@@ -106,6 +106,22 @@
       background-position: -131px 0;
     }
   }
+  /* Gold-bordered box with a hard pixel drop shadow (disclaimer, map frame). */
+  .pixel-box {
+    @apply border-2 border-gold shadow-[0_0_0_2px_var(--color-plum-edge),4px_4px_0_2px_rgb(0_0_0/0.4)];
+  }
+  /* Small clickable pixel button (social links, map labels). */
+  .pixel-button {
+    @apply flex items-center whitespace-nowrap border-2 border-gold bg-plum font-pixel text-ink no-underline shadow-[0_0_0_2px_var(--color-plum-edge),3px_3px_0_2px_rgb(0_0_0/0.45)] transition-transform;
+  }
+  .pixel-button:hover {
+    @apply -translate-y-0.5 text-gold-soft;
+  }
+  /* Dark inset card inside a window (skills, experience, credits). */
+  .pixel-card {
+    @apply border-2 border-gold/30 bg-black/20 p-3;
+  }
+
   /* Menus show at most one cursor: on the hovered/focused item, otherwise on the current page's item. */
   .cursor-menu .cursor {
     opacity: 0;

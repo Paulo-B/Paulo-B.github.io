@@ -1,20 +1,50 @@
 ---
-// Page banner for inner pages: an ornate window whose top row holds the site name (home link)
-// and the main navigation, followed by the page's own header content (slot).
-// The homepage has its own banner layout in src/pages/index.astro.
+// The ornate header window at the top of every page.
+//
+//   ┌──────────────────────────────────────────────────────┐
+//   │ [PAULO BENTO]                    Home  About  Reviews │  ← brand link (optional) + main nav
+//   │ <default slot: page heading>          <actions slot> │
+//   │ <body slot: full-width extra content>                │
+//   └──────────────────────────────────────────────────────┘
+//
+// Props:
+//   brand — show the small "PAULO BENTO" home link above the heading (default true;
+//           the homepage turns it off because its heading already is the name).
+// Slots:
+//   default — page heading (h1 + subtitle)
+//   actions — right-hand extras under the nav (e.g. social links)
+//   body    — full-width content below the heading (e.g. a review's cover + rating)
 import Window from './Window.astro';
-import NavLinks from './NavLinks.astro';
+import MenuList from './MenuList.astro';
+import { mainNav } from '../data/nav';
+import { profile } from '../data/profile';
 
 interface Props {
+  brand?: boolean;
   class?: string;
 }
-const { class: className } = Astro.props;
+const { brand = true, class: className } = Astro.props;
 ---
 
 <Window variant="ornate" as="header" class={className}>
-  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b-2 border-gold/25 pb-2">
-    <a href="/" class="font-pixel text-lg tracking-wider text-gold no-underline hover:text-gold-soft">PAULO BENTO</a>
-    <nav aria-label="Main"><NavLinks /></nav>
+  <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+    <div class="min-w-0">
+      {
+        brand && (
+          <a
+            href="/"
+            class="mb-2 inline-block font-pixel text-base tracking-wider text-gold no-underline hover:text-gold-soft"
+          >
+            {profile.name.toUpperCase()}
+          </a>
+        )
+      }
+      <slot />
+    </div>
+    <div class="flex flex-col items-start gap-3 sm:items-end">
+      <nav aria-label="Main"><MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-lg" /></nav>
+      <slot name="actions" />
+    </div>
   </div>
-  <slot />
+  {Astro.slots.has('body') && <div class="mt-4"><slot name="body" /></div>}
 </Window>

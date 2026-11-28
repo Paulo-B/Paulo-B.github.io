@@ -8,6 +8,7 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 | Path | Purpose |
 |---|---|
 | `astro.config.mjs` | Site URL, build format, Tailwind Vite plugin |
+| `src/data/nav.ts` | Main navigation items (Home/About/Reviews) used by every banner |
 | `src/data/profile.ts` | All homepage content: name, role, social links, bio, skills, experience, certifications, education |
 | `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
 | `src/content/about.md` | About page text |
@@ -15,9 +16,9 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
 | `src/pages/` | Routes: `/`, `/about/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404` |
-| `src/components/` | `Banner` (inner-page header with nav), `NavLinks`, `Window`, `MenuList`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
+| `src/components/` | `Banner` (top window of every page, includes nav), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
-| `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, prose styles |
+| `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-box` / `.pixel-button` / `.pixel-card`, prose styles |
 | `public/` | Favicons, manifest, skill/company logos (served as-is) |
 | `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
 | `scripts/check-links.mjs` | Verifies internal links in `dist/` |
@@ -62,6 +63,10 @@ Edit `src/data/profile.ts` (typed — `npm run build` catches mistakes). Put new
 
 The homepage map is a pre-rendered PNG. To change it, edit `scripts/compose-map.py` and run `python3 scripts/compose-map.py` (needs Pillow).
 If a building moves, update the label `x`/`y` percentages in `src/pages/index.astro` (`locations`).
+
+## Reuse
+
+Build new pages from the existing pieces instead of copying markup: `Banner` for the page header, `Window` for panels, `MenuList` for any menu, and the `.pixel-*` classes for boxes, buttons and cards.
 
 ## Credits
 
