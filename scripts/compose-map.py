@@ -1,7 +1,9 @@
 """Generate the site's pixel art from the Tiny Overworld tileset (ansimuz, CC0).
 
 Usage:  python3 scripts/compose-map.py
-Output: src/assets/pixel/overworld-map.png (352x172, 1x; scaled up with CSS)
+Output: src/assets/pixel/overworld-map.png (352x172, 1x; scaled up with CSS). Open water is
+                                            transparent so the animated water layer shows through.
+        src/assets/pixel/map-water.png    (32x32 tile for that animated water layer)
         src/assets/pixel/sea-tile.png     (64x64 page background tile, in the map's water colours)
 
 Label positions for the homepage live in src/pages/index.astro (`locations`).
@@ -15,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-src/tiny-overworld/overworld.png"
 OUT = ROOT / "src/assets/pixel/overworld-map.png"
 SEA_OUT = ROOT / "src/assets/pixel/sea-tile.png"
+WATER_OUT = ROOT / "src/assets/pixel/map-water.png"
 
 # Sprite boxes in the tileset: (x, y, w, h)
 GRASS = (32, 0, 32, 32)
@@ -75,6 +78,13 @@ def main() -> None:
     for p in [(rx + 120, ry + 40), (rx + 126, ry + 48), (rx + 118, ry + 60), (rx + 44, ry + 84), (rx + 86, ry + 86), (rx + 124, ry + 104)]:
         put(TREE, *p)
 
+    # Open water becomes transparent; the page draws an animated water layer underneath.
+    px = canvas.load()
+    for y in range(H):
+        for x in range(W):
+            if px[x, y] == water:
+                px[x, y] = (0, 0, 0, 0)
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(OUT, optimize=True)
     print(f"wrote {OUT.relative_to(ROOT)} ({W}x{H})")
@@ -98,6 +108,22 @@ def sea_tile() -> None:
     print(f"wrote {SEA_OUT.relative_to(ROOT)} (64x64)")
 
 
+def water_tile() -> None:
+    """Seamless 32x32 tile in the map's own water colour with a few wave crests; scrolled by CSS."""
+    base = (30, 68, 94, 255)    # the tileset's water colour
+    crest = (44, 90, 122, 255)  # a lighter shade of it
+    glint = (22, 105, 138, 255)  # the tileset's shallow-water colour
+    tile = Image.new("RGBA", (32, 32), base)
+    px = tile.load()
+    for x, y, n, colour in [(3, 5, 5, crest), (19, 11, 4, crest), (9, 20, 5, glint), (24, 26, 5, crest)]:
+        for i in range(n):
+            lift = 1 if 0 < i < n - 1 else 0
+            px[(x + i) % 32, (y - lift) % 32] = colour
+    tile.save(WATER_OUT, optimize=True)
+    print(f"wrote {WATER_OUT.relative_to(ROOT)} (32x32)")
+
+
 if __name__ == "__main__":
     main()
     sea_tile()
+    water_tile()
