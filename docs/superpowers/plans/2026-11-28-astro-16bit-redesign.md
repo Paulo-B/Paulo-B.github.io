@@ -1,5 +1,9 @@
 # Astro 16-bit Redesign Implementation Plan
 
+> **Historical document.** This is the original plan for the Astro migration (2026-11-28). The site
+> evolved a lot during review afterwards (About merged into the homepage, nav tab, hero review pages,
+> Literata, etc.). For how the site works today, see `README.md` and the code itself.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the Hugo site with an Astro + Tailwind v4 static site with a 16-bit RPG look (overworld map homepage, RPG windows, library-catalogue reviews), per `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.

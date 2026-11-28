@@ -1,5 +1,9 @@
 # Astro + Tailwind 16-bit Redesign — Design
 
+> **Historical document.** This is the original plan for the Astro migration (2026-11-28). The site
+> evolved a lot during review afterwards (About merged into the homepage, nav tab, hero review pages,
+> Literata, etc.). For how the site works today, see `README.md` and the code itself.
+
 **Date:** 2026-11-28
 **Branch:** `redesign/astro`
 **Status:** Approved direction; user will request changes after seeing the built result.
