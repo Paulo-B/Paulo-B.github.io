@@ -11,11 +11,11 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 | `src/data/nav.ts` | Main navigation items (Home/About/Reviews) used by every banner |
 | `src/data/profile.ts` | Homepage content: name, role, social links, skills, experience, certifications, education; `bio` is the default meta description |
 | `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
-| `src/content/about.md` | About page text |
+| `src/content/about.md` | About text shown on the homepage (`#about`) |
 | `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
-| `src/pages/` | Routes: `/`, `/about/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404` |
+| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |

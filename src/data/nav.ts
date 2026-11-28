@@ -3,7 +3,6 @@ import type { MenuItem } from '../components/MenuList.astro';
 
 const MAIN_NAV = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
   { label: 'Reviews', href: '/game-reviews/' },
 ];
 
