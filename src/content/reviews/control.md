@@ -3,6 +3,8 @@ title: "Control"
 date: 2026-06-12T00:00:00Z
 description: "A paranormal office thriller with a fascinating setting let down by shallow gameplay."
 image: "../../assets/covers/control.jpg"
+hero: "../../assets/heroes/control.jpg"
+logo: "../../assets/game-logos/control.png"
 rating: 7
 ---
 

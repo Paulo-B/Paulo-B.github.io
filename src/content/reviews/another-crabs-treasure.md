@@ -3,6 +3,8 @@ title: "Another Crab's Treasure"
 date: 2026-09-09T10:00:00Z
 description: "We need to address the crab in the room"
 image: "../../assets/covers/another-crabs-treasure.jpg"
+hero: "../../assets/heroes/another-crabs-treasure.jpg"
+logo: "../../assets/game-logos/another-crabs-treasure.png"
 rating: 8
 ---
 

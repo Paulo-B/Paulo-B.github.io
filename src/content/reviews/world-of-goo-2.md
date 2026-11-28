@@ -2,7 +2,9 @@
 title: "World of Goo 2" 
 date: 2026-06-25T10:00:00Z
 description: "The balls are back and now they have fluids too"
-image: "../../assets/covers/world-of-goo-2.png"
+image: "../../assets/covers/world-of-goo-2.jpg"
+hero: "../../assets/heroes/world-of-goo-2.jpg"
+logo: "../../assets/game-logos/world-of-goo-2.png"
 rating: 8
 ---
 

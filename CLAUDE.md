@@ -38,7 +38,10 @@ Reviews are sorted newest first by this date.
 
 ## How to Add a Game Review
 
-1. Add a cover image to `src/assets/covers/game-slug.jpg` (any shape; it is shown at its own size, never enlarged, so 460px+ wide looks best).
+1. Add the three images (see **Review images** below):
+   - `src/assets/covers/game-slug.jpg`
+   - `src/assets/heroes/game-slug.jpg`
+   - `src/assets/game-logos/game-slug.png`
 2. Create `src/content/reviews/game-slug.md`:
 
 ```markdown
@@ -47,6 +50,8 @@ title: "Game Title"
 date: 2026-11-28T00:00:00Z
 description: "One-line tagline shown in the library and on the review page."
 image: "../../assets/covers/game-slug.jpg"
+hero: "../../assets/heroes/game-slug.jpg"
+logo: "../../assets/game-logos/game-slug.png"
 rating: 8
 ---
 
@@ -54,6 +59,18 @@ Written review in Markdown.
 ```
 
 `rating` is 1–10 in steps of 0.5. Add `draft: true` to hide a review. The disclaimer ("personal opinions, not professional reviews") is shown automatically on every review page.
+
+### Review images
+
+All three are required and checked at build time (`src/lib/reviews.ts`) — a wrong size or format fails the build with a clear message.
+
+| Field | Used for | Requirement | Where to get it (Steam, replace `<appid>`) |
+|---|---|---|---|
+| `image` | Library catalogue card | ≥ 460px wide (616×353 ideal) | `https://cdn.cloudflare.steamstatic.com/steam/apps/<appid>/capsule_616x353.jpg` (fallback: `header.jpg`, 460×215) |
+| `hero` | Full-width review header | ≥ 1600px wide, ~3.1:1 ratio, **no text** | `.../steam/apps/<appid>/library_hero.jpg` (1920×620) |
+| `logo` | Game logo over the hero | Transparent PNG, ≥ 400px wide | `.../steam/apps/<appid>/logo.png` |
+
+Find the app id with `https://store.steampowered.com/api/storesearch/?term=<game name>&cc=us` (the `id` field), or from the game's Steam store URL. Game art belongs to its publishers (noted on `/credits/`).
 
 ## How to Update Professional Info
 

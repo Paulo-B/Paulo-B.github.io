@@ -17,6 +17,17 @@ npm run preview      # serve dist/
 
 Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
+## Adding a game review
+
+Each review is `src/content/reviews/<game-slug>.md` plus three images. The build fails with a clear
+message if an image doesn't meet these requirements (checked in `src/lib/reviews.ts`):
+
+| Frontmatter | File | Requirement | Steam source (`<appid>` from the store URL) |
+|---|---|---|---|
+| `image` | `src/assets/covers/<slug>.jpg` | ≥ 460px wide (616×353 ideal) | `https://cdn.cloudflare.steamstatic.com/steam/apps/<appid>/capsule_616x353.jpg` (or `header.jpg`) |
+| `hero` | `src/assets/heroes/<slug>.jpg` | ≥ 1600px wide, ~3.1:1, no text | `.../steam/apps/<appid>/library_hero.jpg` (1920×620) |
+| `logo` | `src/assets/game-logos/<slug>.png` | transparent PNG, ≥ 400px wide | `.../steam/apps/<appid>/logo.png` |
+
 ## Credits
 
 Pixel art: [Tiny Overworld](https://ansimuz.itch.io/tiny-overworld) by ansimuz (CC0) and

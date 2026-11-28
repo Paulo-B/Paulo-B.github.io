@@ -3,6 +3,8 @@ title: "Mixtape"
 date: 2026-09-06T10:00:00Z
 description: "The soundtrack has a game (in the good way)"
 image: "../../assets/covers/mixtape.jpg"
+hero: "../../assets/heroes/mixtape.jpg"
+logo: "../../assets/game-logos/mixtape.png"
 rating: 8.5
 ---
 

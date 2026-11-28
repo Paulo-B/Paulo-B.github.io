@@ -3,6 +3,8 @@ title: "Yellow Taxi Goes Vroom"
 date: 2026-09-25T00:00:00Z
 description: "A crazier taxi than Crazy Taxi"
 image: "../../assets/covers/yellow-taxi-goes-vroom.jpg"
+hero: "../../assets/heroes/yellow-taxi-goes-vroom.jpg"
+logo: "../../assets/game-logos/yellow-taxi-goes-vroom.png"
 rating: 9
 ---
 
