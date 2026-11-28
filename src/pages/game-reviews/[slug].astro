@@ -5,17 +5,24 @@ import Base from '../../layouts/Base.astro';
 import Window from '../../components/Window.astro';
 import Banner from '../../components/Banner.astro';
 import StarRating from '../../components/StarRating.astro';
+import ReviewPager from '../../components/ReviewPager.astro';
 import { getReviews, formatDate, type Review } from '../../lib/reviews';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();
-  return reviews.map((review) => ({ params: { slug: review.id }, props: { review } }));
+  // Newest first, so the previous item is newer and the next one is older.
+  return reviews.map((review, i) => ({
+    params: { slug: review.id },
+    props: { review, newer: reviews[i - 1], older: reviews[i + 1] },
+  }));
 }
 
 interface Props {
   review: Review;
+  newer?: Review;
+  older?: Review;
 }
-const { review } = Astro.props;
+const { review, newer, older } = Astro.props;
 const { Content } = await render(review);
 const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
 ---
@@ -65,6 +72,8 @@ const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' }
         <Content />
       </div>
     </Window>
+
+    <ReviewPager newer={newer} older={older} />
 
     <p class="font-pixel text-lg"><a href="/game-reviews/">◂ Back to the library</a></p>
   </article>
