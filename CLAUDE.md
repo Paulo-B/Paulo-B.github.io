@@ -16,7 +16,7 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
 | `src/pages/` | Routes: `/`, `/about/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404` |
-| `src/components/` | `Banner` (top window of every page, includes nav), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
+| `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-box` / `.pixel-button` / `.pixel-card`, prose styles |
 | `public/` | Favicons, manifest, skill/company logos (served as-is) |

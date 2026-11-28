@@ -1,6 +1,12 @@
 ---
 import { profile } from '../data/profile';
 
+interface Props {
+  /** Show only the icons (labels become aria-labels). */
+  iconOnly?: boolean;
+}
+const { iconOnly = false } = Astro.props;
+
 // Simple Icons paths (CC0).
 const links = [
   {
@@ -20,11 +26,24 @@ const links = [
   {
     links.map((link) => (
       <li>
-        <a href={link.href} class="pixel-button gap-1.5 px-2.5 py-1 text-sm" rel="me noopener" target="_blank">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <a
+          href={link.href}
+          class:list={['pixel-button', iconOnly ? 'p-2' : 'gap-1.5 px-2.5 py-1 text-sm']}
+          rel="me noopener"
+          target="_blank"
+          aria-label={iconOnly ? link.label : undefined}
+          title={iconOnly ? link.label : undefined}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width={iconOnly ? 20 : 16}
+            height={iconOnly ? 20 : 16}
+            fill="currentColor"
+            aria-hidden="true"
+          >
             <path d={link.icon} />
           </svg>
-          {link.label}
+          {!iconOnly && link.label}
         </a>
       </li>
     ))
