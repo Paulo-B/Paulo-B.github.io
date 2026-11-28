@@ -29,7 +29,7 @@ export interface Education {
 
 export const profile = {
   name: 'Paulo Bento',
-  role: 'DevOps Engineer',
+  role: 'Senior DevOps Engineer',
   location: 'Portugal',
   social: {
     linkedin: 'https://www.linkedin.com/in/pjbento',
@@ -110,16 +110,34 @@ export const skills: Skill[] = [
 // Newest first.
 export const experience: Job[] = [
   {
-    title: 'Devops Engineer',
+    title: 'Senior DevOps Engineer',
     company: 'Synvert Xgeeks',
     logo: '/logos/xgeeks.svg',
-    duration: 'January 2024 - Present',
+    duration: 'January 2025 - Present',
   },
   {
-    title: 'System Administrator/Devops Engineer',
+    title: 'DevOps Engineer',
+    company: 'xGeeks',
+    logo: '/logos/xgeeks.svg',
+    duration: 'January 2024 - January 2025',
+  },
+  {
+    title: 'System Administrator / DevOps Engineer',
     company: 'Eurotux',
     logo: '/logos/eurotux.png',
-    duration: 'October 2020 - January 2024',
+    duration: 'March 2022 - January 2024',
+  },
+  {
+    title: 'Junior System Administrator / Junior DevOps Engineer',
+    company: 'Eurotux',
+    logo: '/logos/eurotux.png',
+    duration: 'July 2021 - March 2022',
+  },
+  {
+    title: 'Intern',
+    company: 'Eurotux',
+    logo: '/logos/eurotux.png',
+    duration: 'October 2020 - July 2021',
   },
 ];
 
