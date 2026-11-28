@@ -15,6 +15,8 @@
   --color-plum: #3d2152;
   --color-plum-edge: #1a0f30;
 
+  --container-site: 88rem; /* page width cap (~1400px); long text is capped separately at 70ch */
+
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
@@ -25,11 +27,21 @@
   }
   body {
     @apply bg-sea-deep text-ink font-body antialiased;
-    background-image:
-      radial-gradient(circle at 20% -10%, rgb(30 68 94 / 0.9), transparent 60%),
-      radial-gradient(circle at 110% 30%, rgb(61 33 82 / 0.7), transparent 55%);
-    background-attachment: fixed;
     min-height: 100vh;
+  }
+  /* Page background: tiled pixel sea (scripts/compose-map.py) under a soft vignette.
+     On a fixed pseudo-element so `image-rendering: pixelated` doesn't leak into page images. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, transparent 35%, rgb(20 18 43 / 0.75) 100%),
+      radial-gradient(circle at 110% 30%, rgb(61 33 82 / 0.55), transparent 55%),
+      url('../assets/pixel/sea-tile.png');
+    background-size: auto, auto, 128px 128px;
+    image-rendering: pixelated;
   }
   h1,
   h2,
