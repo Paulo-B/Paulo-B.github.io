@@ -96,23 +96,30 @@ const locations = [
       <p class="mb-3 font-pixel text-sm text-ink-dim">Quest log · newest first</p>
       <ol class="flex flex-col gap-3">
         {
-          experience.map((job, i) => (
-            <li class="pixel-card flex items-center gap-4">
+          experience.map((employer, i) => (
+            <li class="pixel-card flex gap-4">
               <img
-                src={job.logo}
+                src={employer.logo}
                 alt=""
                 width="56"
                 height="56"
                 class="h-14 w-14 shrink-0 object-contain"
                 loading="lazy"
               />
-              <div class="min-w-0">
-                <h3 class="text-lg text-gold-soft">{job.title}</h3>
-                <p>{job.company}</p>
-                <p class="font-pixel text-sm text-ink-dim">
-                  {job.duration}
-                  {i === 0 && <span class="ml-2 text-gold">★ Active quest</span>}
-                </p>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-xl text-gold-soft">{employer.company}</h3>
+                {employer.note && <p class="font-pixel text-xs text-ink-dim">{employer.note}</p>}
+                <ol class="mt-2 flex flex-col gap-2 border-l-2 border-[#7c386b] pl-4">
+                  {employer.roles.map((role, j) => (
+                    <li>
+                      <p class="leading-snug">{role.title}</p>
+                      <p class="font-pixel text-sm text-ink-dim">
+                        {role.duration}
+                        {i === 0 && j === 0 && <span class="ml-2 text-gold">★ Active quest</span>}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </li>
           ))
