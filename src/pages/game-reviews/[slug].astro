@@ -17,42 +17,41 @@ interface Props {
 }
 const { review } = Astro.props;
 const { Content } = await render(review);
-const og = await getImage({ src: review.data.image, width: 1200, format: 'jpeg' });
+const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
 ---
 
 <Base title={review.data.title} description={review.data.description} image={og.src}>
   <article class="flex flex-col gap-6">
     <Banner>
       <a href="/game-reviews/" class="font-pixel text-lg no-underline">◂ Back to the library</a>
-      <div slot="body" class="relative -mx-1 isolate overflow-hidden border-2 border-[#7c386b]">
-        {/* Backdrop: the cover enlarged, blurred and darkened (covers are small, so never shown sharp at this size). */}
-        <Image
-          src={review.data.image}
-          alt=""
-          aria-hidden="true"
-          widths={[200]}
-          class="absolute inset-0 -z-10 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
-          loading="eager"
-        />
-        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-sea-deep/90 via-sea-deep/60 to-sea-deep/30"></div>
-        <div class="flex flex-col gap-5 p-4 sm:flex-row sm:items-end sm:p-6">
+      <div slot="body" class="-mx-1 border-2 border-[#7c386b]">
+        <div class="relative">
           <Image
-            src={review.data.image}
-            alt={`${review.data.title} cover art`}
-            widths={[review.data.image.width]}
-            class="h-auto max-h-72 w-auto max-w-full self-start border-2 border-gold shadow-[6px_6px_0_rgb(0_0_0/0.45)] sm:max-w-[460px]"
+            src={review.data.hero}
+            alt=""
+            widths={[800, 1400, 1920]}
+            sizes="(min-width: 1400px) 1400px, 100vw"
+            class="aspect-[2/1] w-full object-cover sm:aspect-[1920/620]"
             loading="eager"
           />
-          <div class="min-w-0 pb-1">
-            <h1 class="text-3xl leading-tight sm:text-5xl">{review.data.title}</h1>
-            <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-              <StarRating rating={review.data.rating} />
-              <time class="font-pixel text-sm text-ink-dim" datetime={review.data.date.toISOString()}>
-                {formatDate(review.data.date)}
-              </time>
-            </div>
-            <p class="mt-2 text-lg italic">“{review.data.description}”</p>
-          </div>
+          <div class="absolute inset-0 bg-gradient-to-r from-sea-deep/70 via-transparent to-transparent"></div>
+          <h1 class="absolute top-1/2 left-[5%] w-[45%] max-w-[420px] -translate-y-1/2 sm:w-[34%]">
+            <Image
+              src={review.data.logo}
+              alt={review.data.title}
+              widths={[420, 840]}
+              sizes="(min-width: 1400px) 420px, 40vw"
+              class="h-auto w-full drop-shadow-[0_4px_12px_rgb(0_0_0/0.7)]"
+              loading="eager"
+            />
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-sea-deep/80 px-4 py-3 sm:px-6">
+          <StarRating rating={review.data.rating} />
+          <time class="font-pixel text-sm text-ink-dim" datetime={review.data.date.toISOString()}>
+            {formatDate(review.data.date)}
+          </time>
+          <p class="text-lg italic sm:ml-auto">“{review.data.description}”</p>
         </div>
       </div>
     </Banner>

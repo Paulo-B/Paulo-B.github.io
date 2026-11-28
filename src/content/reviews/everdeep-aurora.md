@@ -3,6 +3,8 @@ title: "Everdeep Aurora"
 date: 2026-08-26T10:00:00Z
 description: "The potential, like the Everdeep monster, is locked"
 image: "../../assets/covers/everdeep-aurora.jpg"
+hero: "../../assets/heroes/everdeep-aurora.jpg"
+logo: "../../assets/game-logos/everdeep-aurora.png"
 rating: 6
 ---
 
