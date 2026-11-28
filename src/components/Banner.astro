@@ -5,13 +5,13 @@
 //                                     ┌─────────────────────────┐
 //   ┌─────────────────────────────────┤ Home  About  Reviews    ├──┐   ← nav tab
 //   │ <default slot: page heading>    └─────────────────────────┘  │
-//   │                                              <actions slot>  │   ← bottom-right extras
+//   │                                              <actions slot>  │   ← right side, centred
 //   │ <body slot: full-width extra content>                        │
 //   └──────────────────────────────────────────────────────────────┘
 //
 // Slots:
 //   default — page heading (h1 + subtitle)
-//   actions — extras aligned bottom-right next to the heading (e.g. social icons)
+//   actions — extras on the right, vertically centred with the heading (e.g. social icons)
 //   body    — full-width content below the heading (e.g. a review's cover + rating)
 import Window from './Window.astro';
 import MenuList from './MenuList.astro';
@@ -28,7 +28,7 @@ const { class: className } = Astro.props;
     <MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-sm sm:text-lg" />
   </nav>
   <Window variant="ornate" as="header">
-    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
       <div class="min-w-0">
         <slot />
       </div>
