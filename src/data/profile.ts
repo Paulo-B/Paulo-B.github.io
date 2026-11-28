@@ -123,3 +123,128 @@ export const education: Education[] = [
     image: '/logos/uminho.png',
   },
 ];
+
+// ---------------------------------------------------------------------------
+// About page (from the October 2026 CV). Personal/contact details are intentionally left out.
+// ---------------------------------------------------------------------------
+
+export interface Role {
+  title: string;
+  company: string;
+  logo: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
+// Full career path, newest first.
+export const journey: Role[] = [
+  {
+    title: 'Senior DevOps Engineer',
+    company: 'Synvert Xgeeks',
+    logo: '/logos/xgeeks.svg',
+    location: 'Viseu, Portugal',
+    period: 'Jan 2025 – Present',
+    highlights: [
+      'Co-designing and planning the Azure infrastructure for a product that handles confidential information',
+      'Designing and implementing CI/CD for applications in a monorepo',
+      'Planning a migration from Azure to on-prem Kubernetes',
+      'Designing a DevOps framework for a company that had none',
+      'Migrating servers from on-prem to Azure',
+      'Architecting cloud solutions and improving existing ones',
+    ],
+  },
+  {
+    title: 'DevOps Engineer',
+    company: 'xGeeks',
+    logo: '/logos/xgeeks.svg',
+    location: 'Viseu, Portugal',
+    period: 'Jan 2024 – Jan 2025',
+    highlights: [
+      'Planning, providing and maintaining infrastructure in Azure',
+      'Creating metrics and alerts for the product',
+      'Leading a small DevOps team: distributing tasks and setting priorities with other leads and stakeholders',
+      'Designing reusable, maintainable CI/CD',
+      'Helping improve communication between teams',
+    ],
+  },
+  {
+    title: 'System Administrator / DevOps Engineer',
+    company: 'Eurotux',
+    logo: '/logos/eurotux.jpg',
+    location: 'Braga, Portugal',
+    period: 'Mar 2022 – Jan 2024',
+    highlights: [
+      'Providing infrastructure as code on AWS and Azure',
+      'Administering Windows and Linux servers',
+      'Maintaining Kubernetes clusters',
+      'Writing and adjusting Ansible playbooks',
+      'Designing Azure cloud solutions and architectures',
+      'Planning Kubernetes cluster infrastructure on AWS, Azure and on-prem',
+      'Troubleshooting network, performance and server problems',
+    ],
+  },
+  {
+    title: 'Junior System Administrator / Junior DevOps Engineer',
+    company: 'Eurotux',
+    logo: '/logos/eurotux.jpg',
+    location: 'Braga, Portugal',
+    period: 'Jul 2021 – Mar 2022',
+    highlights: [
+      'Providing infrastructure as code on AWS and Azure',
+      'Administering Windows and Linux servers',
+      'Maintaining Kubernetes clusters',
+      'Automating configuration with Ansible playbooks',
+      'Creating CI/CD for various projects',
+    ],
+  },
+  {
+    title: 'Intern',
+    company: 'Eurotux',
+    logo: '/logos/eurotux.jpg',
+    location: 'Braga, Portugal',
+    period: 'Oct 2020 – Jul 2021',
+    highlights: [
+      'Researched Kubernetes and its ecosystem: CNI (Calico, Cilium), CSI (Longhorn), admission control (OPA Gatekeeper, Kyverno), GitOps (Argo CD, Flux CD), ingress controllers and Rancher',
+    ],
+  },
+];
+
+export interface ToolGroup {
+  name: string;
+  tools: string[];
+}
+
+export const toolbox: ToolGroup[] = [
+  {
+    name: 'Azure',
+    tools: ['AKS', 'Container Apps', 'Function Apps', 'Virtual Machines', 'Scale Sets', 'Virtual Networks', 'VWAN', 'Application Gateway', 'Load Balancers', 'Firewall', 'API Management', 'Key Vault', 'ACR', 'Azure AD', 'Azure Domain Services', 'Managed Identity', 'Roles', 'Azure Monitor', 'Azure Migrate'],
+  },
+  {
+    name: 'AWS',
+    tools: ['EKS', 'EC2', 'Lambda', 'VPC', 'Transit Gateway', 'ALB', 'ELB', 'Route 53', 'RDS', 'S3', 'ECR', 'SNS', 'IAM', 'CloudTrail', 'CloudWatch'],
+  },
+  {
+    name: 'Kubernetes',
+    tools: ['Docker', 'containerd', 'Rancher', 'Calico', 'MetalLB', 'Longhorn', 'KEDA', 'Capsule', 'OPA Gatekeeper', 'Sealed Secrets', 'SOPS'],
+  },
+  { name: 'CI/CD & GitOps', tools: ['GitLab CI', 'GitHub', 'Azure DevOps', 'Argo CD', 'Flux CD', 'Git'] },
+  { name: 'IaC & Config', tools: ['Terraform / OpenTofu', 'Ansible'] },
+  {
+    name: 'Systems',
+    tools: ['Linux', 'RHEL', 'Gentoo', 'Windows Server 2016–2022', 'Nginx', 'Apache', 'PostgreSQL', 'MongoDB'],
+  },
+  { name: 'Observability', tools: ['Prometheus', 'Grafana', 'Datadog', 'Nagios'] },
+  { name: 'Languages & Scripting', tools: ['Bash', 'Python', 'Go', 'PowerShell'] },
+];
+
+export interface SpokenLanguage {
+  name: string;
+  level: string;
+}
+
+export const languages: SpokenLanguage[] = [
+  { name: 'Portuguese', level: 'Native' },
+  { name: 'Spanish', level: 'C1' },
+  { name: 'English', level: 'C1 reading & listening · B2 writing & speaking' },
+];
