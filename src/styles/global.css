@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+@import '@fontsource/pixelify-sans/400.css';
+@import '@fontsource/pixelify-sans/700.css';
+@import '@fontsource-variable/literata/wght.css';
+@import '@fontsource-variable/literata/wght-italic.css';
+
+@theme {
+  --color-sea: #1e445e;
+  --color-sea-deep: #14122b;
+  --color-gold: #f0c060;
+  --color-gold-soft: #ffd88a;
+  --color-ink: #f4eefc;
+  --color-ink-dim: #dcd4ec; /* secondary text: kept bright enough for small pixel-font labels */
+  --color-plum: #3d2152;
+  --color-plum-edge: #1a0f30;
+
+  --container-site: 88rem; /* page width cap (~1400px); long text is capped separately at 70ch */
+
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-pixel--font-feature-settings: 'liga' 0, 'calt' 0; /* its 'fi' ligature renders as 'A' */
+  --font-body: 'Literata Variable', Georgia, serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-sea-deep text-ink font-body antialiased;
+    min-height: 100vh;
+  }
+  /* Page background: tiled pixel sea (scripts/compose-map.py) under a soft vignette.
+     On a fixed pseudo-element so `image-rendering: pixelated` doesn't leak into page images. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, transparent 35%, rgb(20 18 43 / 0.75) 100%),
+      radial-gradient(circle at 110% 30%, rgb(61 33 82 / 0.55), transparent 55%),
+      url('../assets/pixel/sea-tile.png');
+    background-size: auto, auto, 128px 128px;
+    image-rendering: pixelated;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-pixel;
+  }
+  a {
+    @apply text-gold-soft;
+  }
+  a:hover {
+    @apply text-gold;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 9-slice pixel windows (Tiny RPG Mana Soul GUI by tiopalada, CC0).
+     Sprites are drawn at 2x so the pixels stay crisp. */
+  .window {
+    border-style: solid;
+    border-color: transparent;
+    image-rendering: pixelated;
+  }
+  /* Alignment: the ornate sprite's visible edge sits 6 sprite-px inside its box, the plain
+     sprite's 1 sprite-px. A negative inline margin on the ornate window lines both visible edges
+     up, and the paddings make the content of both start at the same x.
+     Sprites are drawn at whole-pixel scales only (2x desktop, 1x phone) to stay crisp. */
+  .window-ornate {
+    border-width: 40px;
+    border-image: url('../assets/pixel/frame-ornate.png') 24 fill / 48px stretch;
+    margin-inline: -10px; /* (6 - 1) sprite-px × 2 */
+    padding: 0 4px; /* content at -10 + 40 + 4 = 34px */
+  }
+  .window-plain {
+    border-width: 28px;
+    border-image: url('../assets/pixel/frame-plain.png') 18 fill / 36px stretch;
+    padding: 0 6px; /* content at 28 + 6 = 34px */
+  }
+  @media (max-width: 640px) {
+    .window-ornate {
+      border-width: 26px;
+      border-image-width: 24px;
+      margin-inline: -5px; /* (6 - 1) sprite-px × 1 */
+      padding: 0 2px; /* content at -5 + 26 + 2 = 23px */
+    }
+    .window-plain {
+      border-width: 20px;
+      border-image-width: 18px;
+      padding: 0 3px; /* content at 20 + 3 = 23px */
+    }
+  }
+
+  /* Animated pointing cursor sprite (5 frames, 42x20 each). */
+  .cursor {
+    display: inline-block;
+    width: 42px;
+    height: 20px;
+    background: url('../assets/pixel/cursor.png') 0 0 / 210px 20px no-repeat;
+    image-rendering: pixelated;
+    animation: cursor-bob 0.8s steps(5) infinite;
+    flex-shrink: 0;
+  }
+  .cursor-sm {
+    width: 26px;
+    height: 12px;
+    background-size: 131px 12px;
+    animation-name: cursor-bob-sm;
+  }
+  @keyframes cursor-bob {
+    to {
+      background-position: -210px 0;
+    }
+  }
+  @keyframes cursor-bob-sm {
+    to {
+      background-position: -131px 0;
+    }
+  }
+  /* Small UI pieces are drawn with the same pixel-art pack as the windows
+     (Tiny RPG Mana Soul GUI by tiopalada, CC0), always at whole-pixel scales. */
+
+  /* Header bar with gold diamond end caps (3-slice, 2x): nav tab, map labels. */
+  .pixel-tab {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    height: 44px;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0 60px;
+    border-image: url('../assets/pixel/header-bar.png') 0 32 fill / 0 64px stretch;
+    image-rendering: pixelated;
+    padding: 0 12px;
+    font-family: var(--font-pixel);
+  }
+  @media (max-width: 640px) {
+    .pixel-tab {
+      border-width: 0 58px;
+      padding: 0 8px;
+    }
+  }
+
+  /* Diamond item slot (5 states × 32px sheet, 2x): icon buttons. Hover uses the orange state. */
+  .pixel-slot {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    background: url('../assets/pixel/slot.png') 0 0 / 320px 64px no-repeat;
+    image-rendering: pixelated;
+    color: var(--color-ink);
+  }
+  .pixel-slot:hover,
+  .pixel-slot:focus-visible {
+    background-position: -64px 0;
+    color: var(--color-gold-soft);
+  }
+
+  /* Inset card inside a window (skills, experience, credits): the window frame's own
+     plum line colour plus a dark inner bevel, instead of a flat gold rectangle. */
+  .pixel-card {
+    padding: 0.75rem;
+    background: rgb(0 0 0 / 0.22);
+    border: 2px solid #7c386b;
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.35),
+      inset -2px -2px 0 rgb(255 255 255 / 0.04);
+  }
+
+  /* Menus show at most one cursor: on the hovered/focused item, otherwise on the current page's item. */
+  .cursor-menu .cursor {
+    opacity: 0;
+  }
+  .cursor-menu [aria-current='page'] .cursor,
+  .cursor-menu [aria-current='true'] .cursor {
+    opacity: 1;
+  }
+  .cursor-menu:hover .cursor,
+  .cursor-menu:has(a:focus-visible) .cursor {
+    opacity: 0;
+  }
+  .cursor-menu a:hover .cursor,
+  .cursor-menu a:focus-visible .cursor {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
+  }
+
+  .pixel-img {
+    image-rendering: pixelated;
+  }
+
+  /* Long-form review/about text. */
+  .prose-pixel {
+    @apply font-body text-[1.0625rem] leading-[1.75] text-ink sm:text-[1.175rem] sm:leading-[1.8];
+    max-width: 72ch;
+  }
+  .prose-pixel p,
+  .prose-pixel ul,
+  .prose-pixel ol {
+    @apply my-4;
+  }
+  .prose-pixel h2 {
+    @apply mt-8 mb-3 text-2xl text-gold;
+  }
+  .prose-pixel h3 {
+    @apply mt-6 mb-2 text-xl text-gold-soft;
+  }
+  .prose-pixel ul {
+    @apply list-disc pl-6;
+  }
+  .prose-pixel ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-pixel a {
+    @apply underline underline-offset-2;
+  }
+  .prose-pixel blockquote {
+    @apply border-l-4 border-gold/60 pl-4 italic text-ink-dim;
+  }
+  .prose-pixel code {
+    @apply rounded bg-black/30 px-1 py-0.5 text-[0.95em];
+  }
+}
+

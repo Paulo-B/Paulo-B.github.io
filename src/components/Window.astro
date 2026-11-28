@@ -1,0 +1,26 @@
+---
+// A pixel-art framed panel.
+//   variant="ornate" → purple/gold header frame (important windows)
+//   variant="plain"  → dark plum body frame (content panels)
+// Extra attributes (aria-label, hidden, data-*) are passed through to the element.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  variant?: 'ornate' | 'plain';
+  title?: string;
+  as?: 'section' | 'div' | 'article' | 'header' | 'nav' | 'aside';
+  [key: `data-${string}`]: unknown;
+}
+const { variant = 'plain', title, as: Tag = 'section', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['window', `window-${variant}`, className]} {...rest}>
+  {
+    title && (
+      <h2 class="mb-3 font-pixel text-xl tracking-wide text-gold sm:text-2xl">
+        {title}
+      </h2>
+    )
+  }
+  <slot />
+</Tag>

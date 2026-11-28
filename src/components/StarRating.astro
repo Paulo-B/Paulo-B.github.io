@@ -1,0 +1,30 @@
+---
+// 10-star rating with half-star support, plus the numeric score.
+interface Props {
+  rating: number;
+  showNumber?: boolean;
+  size?: 'sm' | 'md';
+}
+const { rating, showNumber = true, size = 'md' } = Astro.props;
+const full = Math.floor(rating);
+const half = rating - full >= 0.5;
+const empty = 10 - full - (half ? 1 : 0);
+---
+
+<span
+  class:list={['inline-flex flex-wrap items-center gap-x-2 font-pixel', size === 'sm' ? 'text-sm' : 'text-lg']}
+  role="img"
+  aria-label={`Rated ${rating} out of 10`}
+>
+  <span class="tracking-[0.08em] text-gold" aria-hidden="true">
+    {'★'.repeat(full)}{
+      half && (
+        <span class="relative inline-block">
+          <span class="text-gold/25">★</span>
+          <span class="absolute inset-0 w-1/2 overflow-hidden">★</span>
+        </span>
+      )
+    }<span class="text-gold/25">{'★'.repeat(empty)}</span>
+  </span>
+  {showNumber && <span class="text-gold-soft" aria-hidden="true">{rating}/10</span>}
+</span>

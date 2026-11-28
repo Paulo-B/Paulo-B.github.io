@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import ReviewCatalogue from '../../components/ReviewCatalogue.astro';
+import { getReviews } from '../../lib/reviews';
+
+const reviews = await getReviews();
+const description = 'Personal game reviews. Not professional. Just a DevOps guy with opinions.';
+---
+
+<Base title="Game Reviews" description={description}>
+  <div class="flex flex-col gap-6">
+    <Banner>
+      <h1 class="text-3xl tracking-wide sm:text-4xl">📖 LIBRARY CATALOGUE</h1>
+      <p class="mt-1 text-ink-dim">{description}</p>
+    </Banner>
+    <ReviewCatalogue reviews={reviews} />
+  </div>
+</Base>

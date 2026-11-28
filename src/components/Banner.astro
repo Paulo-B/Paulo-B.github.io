@@ -1,0 +1,39 @@
+---
+// The ornate header window at the top of every page, with the main nav as a "hanging tab"
+// sitting on the window's top edge (top-right).
+//
+//                                     ┌─────────────────────────┐
+//   ┌─────────────────────────────────┤ Home  About  Reviews    ├──┐   ← nav tab
+//   │ <default slot: page heading>    └─────────────────────────┘  │
+//   │                                              <actions slot>  │   ← right side, centred
+//   │ <body slot: full-width extra content>                        │
+//   └──────────────────────────────────────────────────────────────┘
+//
+// Slots:
+//   default — page heading (h1 + subtitle)
+//   actions — extras on the right, vertically centred with the heading (e.g. social icons)
+//   body    — full-width content below the heading (e.g. a review's cover + rating)
+import Window from './Window.astro';
+import MenuList from './MenuList.astro';
+import { mainNav } from '../data/nav';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['relative pt-5', className]}>
+  <nav aria-label="Main" class="pixel-tab absolute top-0 right-4 z-10 sm:right-8">
+    <MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-sm sm:text-lg" />
+  </nav>
+  <Window variant="ornate" as="header">
+    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+      <div class="min-w-0">
+        <slot />
+      </div>
+      {Astro.slots.has('actions') && <div class="shrink-0"><slot name="actions" /></div>}
+    </div>
+    {Astro.slots.has('body') && <div class="mt-4"><slot name="body" /></div>}
+  </Window>
+</div>

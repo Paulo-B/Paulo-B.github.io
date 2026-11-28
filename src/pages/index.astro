@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import MenuList from '../components/MenuList.astro';
+import OverworldMap from '../components/OverworldMap.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Banner from '../components/Banner.astro';
+import { Content as AboutText } from '../content/about.md';
+import { profile, skills, experience, certifications, education, languages } from '../data/profile';
+
+const locations = [
+  { label: 'About', href: '#about', x: 70.7, y: 14, glow: { x: 70.7, y: 30.2, size: 26 } },
+  { label: 'Skills', href: '#skills', x: 24.7, y: 39.5, glow: { x: 24.7, y: 57, size: 14 } },
+  { label: 'Experience', href: '#experience', x: 68.5, y: 52.5, glow: { x: 69, y: 60, size: 12 } },
+  { label: 'Game Reviews', href: '/game-reviews/', x: 80.7, y: 69, below: true, glow: { x: 80.7, y: 60, size: 12 } },
+];
+---
+
+<Base>
+  <div class="flex flex-col gap-6">
+    <Banner>
+      <h1 class="text-4xl leading-none tracking-wide sm:text-5xl">{profile.name.toUpperCase()}</h1>
+      <p class="mt-1 font-pixel text-lg text-gold-soft sm:text-xl">{profile.role} · {profile.location}</p>
+      <SocialLinks slot="actions" />
+    </Banner>
+
+    <OverworldMap locations={locations} />
+
+    <Window variant="ornate" as="nav" class="lg:hidden" aria-label="Destinations">
+      <p class="mb-1 font-pixel text-[0.95rem] text-ink-dim">▸ Select a destination</p>
+      <MenuList items={locations.map(({ label, href }) => ({ label, href }))} />
+    </Window>
+
+    <div id="about" class="grid scroll-mt-6 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <Window as="article" title="About">
+        <div class="prose-pixel">
+          <AboutText />
+        </div>
+      </Window>
+      <div class="flex flex-col gap-6">
+      <Window title="Languages">
+        <ul class="flex flex-col gap-1">
+          {
+            languages.map((l) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-3">
+                <span class="font-pixel text-lg text-gold-soft">{l.name}</span>
+                <span class="text-sm text-ink-dim">{l.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </Window>
+      <Window id="education" title="Education" class="flex-1">
+        <ul class="flex flex-col gap-3">
+          {
+            education.map((e) => (
+              <li class="flex items-center gap-4">
+                <img
+                  src={e.image}
+                  alt=""
+                  width="64"
+                  height="64"
+                  class="h-16 w-16 shrink-0 object-contain"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-lg text-gold-soft">{e.title}</h3>
+                  <p>{e.academy}</p>
+                  <p class="font-pixel text-[0.95rem] text-ink-dim">{e.year}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </Window>
+      </div>
+    </div>
+
+    <Window id="skills" title="Skills">
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        {
+          skills.map((s) => (
+            <li class="pixel-card flex gap-3">
+              <img src={s.logo} alt="" width="40" height="40" class="h-10 w-10 shrink-0 object-contain" loading="lazy" />
+              <div>
+                <h3 class="text-lg text-gold-soft">{s.title}</h3>
+                <p class="text-sm leading-snug text-ink-dim">{s.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </Window>
+
+    <Window id="experience" title="Experience">
+      <p class="mb-3 font-pixel text-[0.95rem] text-ink-dim">Quest log · newest first</p>
+      <ol class="flex flex-col gap-3">
+        {
+          experience.map((employer, i) => (
+            <li class="pixel-card flex gap-4">
+              <img
+                src={employer.logo}
+                alt=""
+                width="56"
+                height="56"
+                class="h-14 w-14 shrink-0 object-contain"
+                loading="lazy"
+              />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-xl text-gold-soft">{employer.company}</h3>
+                {employer.note && <p class="font-pixel text-sm text-ink-dim">{employer.note}</p>}
+                <ol class="mt-2 flex flex-col gap-2 border-l-2 border-[#7c386b] pl-4">
+                  {employer.roles.map((role, j) => (
+                    <li>
+                      <p class="leading-snug">{role.title}</p>
+                      <p class="font-pixel text-[0.95rem] text-ink-dim">
+                        {role.duration}
+                        {i === 0 && j === 0 && <span class="ml-2 text-gold">★ Active quest</span>}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Window>
+
+    <Window id="certifications" title="Achievements">
+      <ul class="flex flex-col gap-3">
+        {
+          certifications.map((c) => (
+            <li>
+              <a
+                href={c.url}
+                class="flex items-center gap-4 text-ink no-underline hover:text-gold-soft"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src={c.image} alt="" width="72" height="72" class="h-18 w-18 shrink-0" loading="lazy" />
+                <span>
+                  <span class="block font-pixel text-[0.95rem] text-gold">◆ Achievement unlocked</span>
+                  <span class="font-pixel text-lg">{c.title}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Window>
+  </div>
+</Base>

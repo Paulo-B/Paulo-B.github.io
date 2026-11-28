@@ -1,0 +1,80 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+import Banner from '../../components/Banner.astro';
+import StarRating from '../../components/StarRating.astro';
+import ReviewPager from '../../components/ReviewPager.astro';
+import { getReviews, formatDate, type Review } from '../../lib/reviews';
+
+export async function getStaticPaths() {
+  const reviews = await getReviews();
+  // Newest first, so the previous item is newer and the next one is older.
+  return reviews.map((review, i) => ({
+    params: { slug: review.id },
+    props: { review, newer: reviews[i - 1], older: reviews[i + 1] },
+  }));
+}
+
+interface Props {
+  review: Review;
+  newer?: Review;
+  older?: Review;
+}
+const { review, newer, older } = Astro.props;
+const { Content } = await render(review);
+const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
+---
+
+<Base title={review.data.title} description={review.data.description} image={og.src}>
+  <article class="flex flex-col gap-6">
+    <Banner>
+      <a href="/game-reviews/" class="font-pixel text-lg no-underline">◂ Back to the library</a>
+      <div slot="body" class="-mx-1 border-2 border-[#7c386b]">
+        <div class="relative">
+          <Image
+            src={review.data.hero}
+            alt=""
+            widths={[800, 1400, 1920]}
+            sizes="(min-width: 1400px) 1400px, 100vw"
+            class="aspect-[2/1] w-full object-cover sm:aspect-[1920/620]"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-sea-deep/70 via-transparent to-transparent"></div>
+          <h1 class="absolute top-1/2 left-[5%] w-[45%] max-w-[420px] -translate-y-1/2 sm:w-[34%]">
+            <Image
+              src={review.data.logo}
+              alt={review.data.title}
+              widths={[420, 840]}
+              sizes="(min-width: 1400px) 420px, 40vw"
+              class="h-auto w-full drop-shadow-[0_4px_12px_rgb(0_0_0/0.7)]"
+              loading="eager"
+            />
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-sea-deep/80 px-4 py-3 sm:px-6">
+          <StarRating rating={review.data.rating} />
+          <time class="font-pixel text-[0.95rem] text-ink-dim" datetime={review.data.date.toISOString()}>
+            {formatDate(review.data.date)}
+          </time>
+          <p class="text-lg italic sm:ml-auto">“{review.data.description}”</p>
+        </div>
+      </div>
+    </Banner>
+
+    <Window as="div">
+      <div class="prose-pixel mx-auto max-w-[88ch]">
+        <p class="!mt-0 flex gap-2 font-pixel text-[0.95rem] text-ink-dim">
+          <span class="text-gold" aria-hidden="true">▼</span>
+          These are personal opinions and not professional reviews. Take them with a grain of salt.
+        </p>
+        <Content />
+      </div>
+    </Window>
+
+    <ReviewPager newer={newer} older={older} />
+
+    <p class="font-pixel text-lg"><a href="/game-reviews/">◂ Back to the library</a></p>
+  </article>
+</Base>

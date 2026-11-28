@@ -1,0 +1,43 @@
+---
+// "Previous / next review" navigation at the end of a review page.
+// Reviews are ordered newest first: "newer" sits on the left, "older" on the right.
+import { Image } from 'astro:assets';
+import type { Review } from '../lib/reviews';
+
+interface Props {
+  newer?: Review;
+  older?: Review;
+}
+const { newer, older } = Astro.props;
+const links = [
+  newer && { review: newer, label: '◂ Newer review', align: 'left' as const },
+  older && { review: older, label: 'Older review ▸', align: 'right' as const },
+].filter(Boolean) as { review: Review; label: string; align: 'left' | 'right' }[];
+---
+
+{
+  links.length > 0 && (
+    <nav aria-label="More reviews" class="grid gap-4 sm:grid-cols-2">
+      {links.map(({ review, label, align }) => (
+        <a
+          href={`/game-reviews/${review.id}/`}
+          class:list={[
+            'pixel-card group flex items-center gap-4 text-ink no-underline hover:text-gold-soft',
+            align === 'right' && 'sm:col-start-2 sm:flex-row-reverse sm:text-right',
+          ]}
+        >
+          <Image
+            src={review.data.image}
+            alt=""
+            widths={[240]}
+            class="aspect-video w-28 shrink-0 border-2 border-[#7c386b] object-cover group-hover:border-gold"
+          />
+          <span class="min-w-0">
+            <span class="block font-pixel text-[0.95rem] text-gold">{label}</span>
+            <span class="block font-pixel text-lg leading-tight">{review.data.title}</span>
+          </span>
+        </a>
+      ))}
+    </nav>
+  )
+}

@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = `${profile.name} — ${profile.bio}`,
+  image = '/og-image.png', // default link-preview image (scripts/make-og-image.sh)
+} = Astro.props;
+
+const siteName = "Paulo Bento's Lair";
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14122b" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-plum focus:px-3 focus:py-2"
+      >Skip to content</a
+    >
+
+    <main id="main" class="mx-auto max-w-site px-3 py-6 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="mx-auto max-w-site px-3 pb-8 text-center font-pixel text-[0.95rem] text-ink-dim sm:px-6">
+      © {year} {profile.name} · <a href="/credits/" class="underline underline-offset-2">Credits</a>
+    </footer>
+  </body>
+</html>
