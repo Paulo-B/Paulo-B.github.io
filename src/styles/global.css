@@ -10,7 +10,7 @@
   --color-gold: #f0c060;
   --color-gold-soft: #ffd88a;
   --color-ink: #f4eefc;
-  --color-ink-dim: #c9bfdc;
+  --color-ink-dim: #dcd4ec; /* secondary text: kept bright enough for small pixel-font labels */
   --color-plum: #3d2152;
   --color-plum-edge: #1a0f30;
 
