@@ -1,8 +1,11 @@
 # Build the Astro site and deploy it to GitHub Pages.
+# Pull requests to main run the build + checks only (no deploy).
 name: Deploy to GitHub Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -11,10 +14,11 @@ permissions:
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment; don't cancel an in-progress production deploy.
+# One run per ref: a new push to a PR cancels its previous check, but a production
+# deploy on main is never cancelled mid-way.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -28,6 +32,7 @@ jobs:
           build-cmd: npm run build && npm run check:links
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
