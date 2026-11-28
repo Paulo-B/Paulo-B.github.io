@@ -11,7 +11,7 @@ interface Props {
 const {
   title,
   description = `${profile.name} — ${profile.bio}`,
-  image,
+  image = '/og-image.png', // default link-preview image (scripts/make-og-image.sh)
 } = Astro.props;
 
 const siteName = "Paulo Bento's Lair";
@@ -33,7 +33,9 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#14122b" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
