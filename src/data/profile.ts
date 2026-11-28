@@ -7,11 +7,18 @@ export interface Skill {
   description: string;
 }
 
-export interface Job {
+export interface Role {
   title: string;
-  company: string;
-  logo: string;
   duration: string;
+}
+
+/** One company with its roles there, newest first. */
+export interface Employer {
+  company: string;
+  /** Extra line under the company name, e.g. a former name. */
+  note?: string;
+  logo: string;
+  roles: Role[];
 }
 
 export interface Certification {
@@ -107,37 +114,25 @@ export const skills: Skill[] = [
   },
 ];
 
-// Newest first.
-export const experience: Job[] = [
+// Newest first (companies and the roles within each).
+export const experience: Employer[] = [
   {
-    title: 'Senior DevOps Engineer',
     company: 'Synvert Xgeeks',
+    note: 'formerly xGeeks',
     logo: '/logos/xgeeks.svg',
-    duration: 'January 2025 - Present',
+    roles: [
+      { title: 'Senior DevOps Engineer', duration: 'January 2025 - Present' },
+      { title: 'DevOps Engineer', duration: 'January 2024 - January 2025' },
+    ],
   },
   {
-    title: 'DevOps Engineer',
-    company: 'xGeeks',
-    logo: '/logos/xgeeks.svg',
-    duration: 'January 2024 - January 2025',
-  },
-  {
-    title: 'System Administrator / DevOps Engineer',
     company: 'Eurotux',
     logo: '/logos/eurotux.png',
-    duration: 'March 2022 - January 2024',
-  },
-  {
-    title: 'Junior System Administrator / Junior DevOps Engineer',
-    company: 'Eurotux',
-    logo: '/logos/eurotux.png',
-    duration: 'July 2021 - March 2022',
-  },
-  {
-    title: 'Intern',
-    company: 'Eurotux',
-    logo: '/logos/eurotux.png',
-    duration: 'October 2020 - July 2021',
+    roles: [
+      { title: 'System Administrator / DevOps Engineer', duration: 'March 2022 - January 2024' },
+      { title: 'Junior System Administrator / Junior DevOps Engineer', duration: 'July 2021 - March 2022' },
+      { title: 'Intern', duration: 'October 2020 - July 2021' },
+    ],
   },
 ];
 
