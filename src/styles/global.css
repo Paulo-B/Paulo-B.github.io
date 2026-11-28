@@ -106,6 +106,23 @@
       background-position: -131px 0;
     }
   }
+  /* Menus show at most one cursor: on the hovered/focused item, otherwise on the current page's item. */
+  .cursor-menu .cursor {
+    opacity: 0;
+  }
+  .cursor-menu [aria-current='page'] .cursor,
+  .cursor-menu [aria-current='true'] .cursor {
+    opacity: 1;
+  }
+  .cursor-menu:hover .cursor,
+  .cursor-menu:has(a:focus-visible) .cursor {
+    opacity: 0;
+  }
+  .cursor-menu a:hover .cursor,
+  .cursor-menu a:focus-visible .cursor {
+    opacity: 1;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .cursor {
       animation: none;
