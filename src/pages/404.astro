@@ -1,20 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
-import MenuList from '../components/MenuList.astro';
 ---
 
 <Base title="Lost">
-  <Banner class="mx-auto max-w-xl">
+  <Banner class="mx-auto max-w-2xl">
     <h1 class="text-3xl tracking-wide">404 · YOU GOT LOST</h1>
     <p class="mt-2">▼ This path doesn't lead anywhere. Where to, traveller?</p>
-    <MenuList
-      class="mt-3"
-      items={[
-        { label: 'Home', href: '/' },
-        { label: 'About', href: '/about/' },
-        { label: 'Game Reviews', href: '/game-reviews/' },
-      ]}
-    />
   </Banner>
 </Base>

@@ -23,7 +23,11 @@ const og = await getImage({ src: review.data.image, width: 1200, format: 'jpeg' 
 <Base title={review.data.title} description={review.data.description} image={og.src}>
   <article class="flex flex-col gap-6">
     <Banner>
-      <div class="grid items-center gap-5 md:grid-cols-[minmax(0,420px)_1fr]">
+      <h1 class="text-3xl leading-tight sm:text-4xl">{review.data.title}</h1>
+      <p class="mt-1 font-pixel text-sm text-ink-dim">
+        <time datetime={review.data.date.toISOString()}>{formatDate(review.data.date)}</time>
+      </p>
+      <div slot="body" class="grid items-center gap-5 md:grid-cols-[minmax(0,420px)_1fr]">
         <Image
           src={review.data.image}
           alt={`${review.data.title} cover art`}
@@ -33,20 +37,14 @@ const og = await getImage({ src: review.data.image, width: 1200, format: 'jpeg' 
           loading="eager"
         />
         <div>
-          <h1 class="text-3xl leading-tight sm:text-4xl">{review.data.title}</h1>
-          <p class="mt-1 font-pixel text-sm text-ink-dim">
-            <time datetime={review.data.date.toISOString()}>{formatDate(review.data.date)}</time>
-          </p>
-          <div class="mt-3"><StarRating rating={review.data.rating} /></div>
+          <StarRating rating={review.data.rating} />
           <p class="mt-1 font-pixel text-sm text-ink-dim">Personal rating</p>
           <p class="mt-3 text-lg italic text-ink">“{review.data.description}”</p>
         </div>
       </div>
     </Banner>
 
-    <aside
-      class="flex items-start gap-3 border-2 border-gold/70 bg-sea-deep/90 px-4 py-3 font-pixel shadow-[0_0_0_2px_var(--color-plum-edge),4px_4px_0_2px_rgb(0_0_0/0.4)]"
-    >
+    <aside class="pixel-box flex items-start gap-3 bg-sea-deep/90 px-4 py-3 font-pixel">
       <span class="text-gold" aria-hidden="true">▼</span>
       <p>These are personal opinions and not professional reviews. Take them with a grain of salt.</p>
     </aside>
