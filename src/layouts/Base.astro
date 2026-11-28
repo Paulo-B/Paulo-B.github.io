@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = `${profile.name} — ${profile.role}. Cloud infrastructure, Kubernetes, open source, and opinions on games.`,
+  image,
+} = Astro.props;
+
+const siteName = "Paulo Bento's Lair";
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Reviews', href: '/game-reviews/' },
+];
+const isCurrent = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? path === '/' : path.startsWith(h);
+};
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="theme-color" content="#14122b" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-plum focus:px-3 focus:py-2"
+      >Skip to content</a
+    >
+
+    <header class="mx-auto max-w-6xl px-3 pt-4 sm:px-6">
+      <nav
+        class="flex flex-wrap items-center justify-between gap-2 border-2 border-gold/70 bg-plum/90 px-4 py-2 shadow-[0_0_0_2px_var(--color-plum-edge),4px_4px_0_2px_rgb(0_0_0/0.45)]"
+        aria-label="Main"
+      >
+        <a href="/" class="font-pixel text-lg tracking-wider text-gold no-underline hover:text-gold-soft">
+          PAULO BENTO
+        </a>
+        <ul class="flex items-center gap-1 font-pixel sm:gap-3">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="group flex items-center gap-1 px-1 text-ink no-underline hover:text-gold-soft"
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                >
+                  <span
+                    class:list={[
+                      'cursor cursor-sm hidden sm:inline-block',
+                      isCurrent(item.href) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                    ]}
+                    aria-hidden="true"
+                  />
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="mx-auto max-w-6xl px-3 py-6 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-3 pb-8 text-center font-pixel text-sm text-ink-dim sm:px-6">
+      © {year} {profile.name} · <a href="/credits/">Credits</a>
+    </footer>
+  </body>
+</html>
