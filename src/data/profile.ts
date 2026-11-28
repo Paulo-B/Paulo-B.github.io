@@ -210,34 +210,6 @@ export const journey: Role[] = [
   },
 ];
 
-export interface ToolGroup {
-  name: string;
-  tools: string[];
-}
-
-export const toolbox: ToolGroup[] = [
-  {
-    name: 'Azure',
-    tools: ['AKS', 'Container Apps', 'Function Apps', 'Virtual Machines', 'Scale Sets', 'Virtual Networks', 'VWAN', 'Application Gateway', 'Load Balancers', 'Firewall', 'API Management', 'Key Vault', 'ACR', 'Azure AD', 'Azure Domain Services', 'Managed Identity', 'Roles', 'Azure Monitor', 'Azure Migrate'],
-  },
-  {
-    name: 'AWS',
-    tools: ['EKS', 'EC2', 'Lambda', 'VPC', 'Transit Gateway', 'ALB', 'ELB', 'Route 53', 'RDS', 'S3', 'ECR', 'SNS', 'IAM', 'CloudTrail', 'CloudWatch'],
-  },
-  {
-    name: 'Kubernetes',
-    tools: ['Docker', 'containerd', 'Rancher', 'Calico', 'MetalLB', 'Longhorn', 'KEDA', 'Capsule', 'OPA Gatekeeper', 'Sealed Secrets', 'SOPS'],
-  },
-  { name: 'CI/CD & GitOps', tools: ['GitLab CI', 'GitHub', 'Azure DevOps', 'Argo CD', 'Flux CD', 'Git'] },
-  { name: 'IaC & Config', tools: ['Terraform / OpenTofu', 'Ansible'] },
-  {
-    name: 'Systems',
-    tools: ['Linux', 'RHEL', 'Gentoo', 'Windows Server 2016–2022', 'Nginx', 'Apache', 'PostgreSQL', 'MongoDB'],
-  },
-  { name: 'Observability', tools: ['Prometheus', 'Grafana', 'Datadog', 'Nagios'] },
-  { name: 'Languages & Scripting', tools: ['Bash', 'Python', 'Go', 'PowerShell'] },
-];
-
 export interface SpokenLanguage {
   name: string;
   level: string;
