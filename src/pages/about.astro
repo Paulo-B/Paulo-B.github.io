@@ -14,11 +14,49 @@ import { journey, languages, education, certifications } from '../data/profile';
       <SocialLinks slot="actions" />
     </Banner>
 
-    <Window as="article">
-      <div class="prose-pixel py-2">
-        <Content />
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <Window as="article">
+        <div class="prose-pixel py-2">
+          <Content />
+        </div>
+      </Window>
+      <div class="flex flex-col gap-6">
+        <Window title="Languages">
+          <ul class="flex flex-col gap-1">
+            {
+              languages.map((l) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span class="font-pixel text-lg text-gold-soft">{l.name}</span>
+                  <span class="text-sm text-ink-dim">{l.level}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </Window>
+        <Window title="Education">
+          {
+            education.map((e) => (
+              <div>
+                <p class="font-pixel text-lg text-gold-soft">{e.title}</p>
+                <p>{e.academy}</p>
+                <p class="font-pixel text-sm text-ink-dim">{e.year}</p>
+              </div>
+            ))
+          }
+        </Window>
+        <Window title="Achievements">
+          {
+            certifications.map((c) => (
+              <a href={c.url} class="flex items-center gap-3 text-ink no-underline hover:text-gold-soft" target="_blank" rel="noopener">
+                <img src={c.image} alt="" width="56" height="56" class="h-14 w-14 shrink-0" loading="lazy" />
+                <span class="font-pixel">{c.title}</span>
+              </a>
+            ))
+          }
+        </Window>
       </div>
-    </Window>
+    </div>
+
 
     <Window title="Journey">
       <p class="mb-4 font-pixel text-sm text-ink-dim">Every save point so far · newest first</p>
@@ -59,40 +97,5 @@ import { journey, languages, education, certifications } from '../data/profile';
       </ol>
     </Window>
 
-    <div class="grid gap-6 md:grid-cols-3">
-      <Window title="Languages">
-        <ul class="flex flex-col gap-2">
-          {
-            languages.map((l) => (
-              <li>
-                <span class="font-pixel text-lg text-gold-soft">{l.name}</span>
-                <span class="block text-sm text-ink-dim">{l.level}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </Window>
-      <Window title="Education">
-        {
-          education.map((e) => (
-            <div>
-              <p class="font-pixel text-lg text-gold-soft">{e.title}</p>
-              <p>{e.academy}</p>
-              <p class="font-pixel text-sm text-ink-dim">{e.year}</p>
-            </div>
-          ))
-        }
-      </Window>
-      <Window title="Achievements">
-        {
-          certifications.map((c) => (
-            <a href={c.url} class="flex items-center gap-3 text-ink no-underline hover:text-gold-soft" target="_blank" rel="noopener">
-              <img src={c.image} alt="" width="56" height="56" class="h-14 w-14 shrink-0" loading="lazy" />
-              <span class="font-pixel">{c.title}</span>
-            </a>
-          ))
-        }
-      </Window>
-    </div>
   </div>
 </Base>

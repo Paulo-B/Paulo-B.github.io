@@ -18,6 +18,7 @@
   --container-site: 88rem; /* page width cap (~1400px); long text is capped separately at 70ch */
 
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-pixel--font-feature-settings: 'liga' 0, 'calt' 0; /* its 'fi' ligature renders as 'A' */
   --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 
