@@ -20,7 +20,7 @@ const locations = [
     <Banner>
       <h1 class="text-4xl leading-none tracking-wide sm:text-5xl">{profile.name.toUpperCase()}</h1>
       <p class="mt-1 font-pixel text-lg text-gold-soft sm:text-xl">{profile.role} · {profile.location}</p>
-      <SocialLinks slot="actions" iconOnly />
+      <SocialLinks slot="actions" />
     </Banner>
 
     <OverworldMap locations={locations} />

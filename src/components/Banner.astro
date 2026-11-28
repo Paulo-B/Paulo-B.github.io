@@ -24,8 +24,8 @@ const { class: className } = Astro.props;
 ---
 
 <div class:list={['relative pt-5', className]}>
-  <nav aria-label="Main" class="pixel-box absolute top-0 right-6 z-10 bg-plum px-3 py-1.5 sm:right-8 sm:px-4">
-    <MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-lg" />
+  <nav aria-label="Main" class="pixel-tab absolute top-0 right-4 z-10 sm:right-8">
+    <MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-sm sm:text-lg" />
   </nav>
   <Window variant="ornate" as="header">
     <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
