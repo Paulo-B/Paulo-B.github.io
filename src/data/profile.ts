@@ -233,6 +233,6 @@ export interface SpokenLanguage {
 
 export const languages: SpokenLanguage[] = [
   { name: 'Portuguese', level: 'Native' },
-  { name: 'Spanish', level: 'C1' },
+  { name: 'Spanish', level: 'C1 / C1 (reading / speaking)' },
   { name: 'English', level: 'C1 / B2 (reading / speaking)' },
 ];
