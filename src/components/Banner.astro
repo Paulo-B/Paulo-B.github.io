@@ -1,15 +1,17 @@
 ---
-// The ornate header window at the top of every page.
+// The ornate header window at the top of every page, with the main nav as a "hanging tab"
+// sitting on the window's top edge (top-right).
 //
-//   ┌──────────────────────────────────────────────────────┐
-//   │ <default slot: page heading>   Home  About  Reviews  │  ← main nav
-//   │                                      <actions slot>  │
-//   │ <body slot: full-width extra content>                │
-//   └──────────────────────────────────────────────────────┘
+//                                     ┌─────────────────────────┐
+//   ┌─────────────────────────────────┤ Home  About  Reviews    ├──┐   ← nav tab
+//   │ <default slot: page heading>    └─────────────────────────┘  │
+//   │                                              <actions slot>  │   ← bottom-right extras
+//   │ <body slot: full-width extra content>                        │
+//   └──────────────────────────────────────────────────────────────┘
 //
 // Slots:
 //   default — page heading (h1 + subtitle)
-//   actions — right-hand extras under the nav (e.g. social links)
+//   actions — extras aligned bottom-right next to the heading (e.g. social icons)
 //   body    — full-width content below the heading (e.g. a review's cover + rating)
 import Window from './Window.astro';
 import MenuList from './MenuList.astro';
@@ -21,15 +23,17 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<Window variant="ornate" as="header" class={className}>
-  <div class="flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-8">
-    <div class="min-w-0">
-      <slot />
+<div class:list={['relative pt-5', className]}>
+  <nav aria-label="Main" class="pixel-box absolute top-0 right-6 z-10 bg-plum px-3 py-1.5 sm:right-8 sm:px-4">
+    <MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-lg" />
+  </nav>
+  <Window variant="ornate" as="header">
+    <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-end sm:justify-between">
+      <div class="min-w-0">
+        <slot />
+      </div>
+      {Astro.slots.has('actions') && <div class="shrink-0"><slot name="actions" /></div>}
     </div>
-    <div class="flex flex-col items-start gap-3 sm:items-end">
-      <nav aria-label="Main"><MenuList items={mainNav(Astro.url.pathname)} direction="horizontal" class="text-lg" /></nav>
-      <slot name="actions" />
-    </div>
-  </div>
-  {Astro.slots.has('body') && <div class="mt-4"><slot name="body" /></div>}
-</Window>
+    {Astro.slots.has('body') && <div class="mt-4"><slot name="body" /></div>}
+  </Window>
+</div>
