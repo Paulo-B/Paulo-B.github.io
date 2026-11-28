@@ -20,7 +20,7 @@ Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `mai
 Generated assets (re-run after changing what they depict):
 
 ```bash
-python3 scripts/compose-map.py              # homepage world map + sea background tile
+python3 scripts/compose-map.py              # homepage world map, its water tile, page sea tile
 python3 scripts/make-favicon.py             # favicons
 npm run build && scripts/make-og-image.sh   # homepage link-preview image (needs Chrome)
 ```
