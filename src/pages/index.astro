@@ -4,6 +4,7 @@ import Window from '../components/Window.astro';
 import MenuList from '../components/MenuList.astro';
 import OverworldMap from '../components/OverworldMap.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import NavLinks from '../components/NavLinks.astro';
 import { profile, skills, experience, certifications, education } from '../data/profile';
 
 const locations = [
@@ -14,15 +15,18 @@ const locations = [
 ];
 ---
 
-<Base>
+<Base hideTopBar>
   <div class="flex flex-col gap-6">
     <Window variant="ornate" as="header">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 class="text-4xl leading-none tracking-wide sm:text-5xl">{profile.name.toUpperCase()}</h1>
           <p class="mt-1 font-pixel text-lg text-gold-soft sm:text-xl">{profile.role} · {profile.location}</p>
         </div>
-        <SocialLinks />
+        <div class="flex flex-col items-start gap-3 sm:items-end">
+          <nav aria-label="Main"><NavLinks class="text-lg" /></nav>
+          <SocialLinks />
+        </div>
       </div>
     </Window>
 
