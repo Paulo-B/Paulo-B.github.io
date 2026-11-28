@@ -1,0 +1,61 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Window from '../../components/Window.astro';
+import StarRating from '../../components/StarRating.astro';
+import { getReviews, formatDate, type Review } from '../../lib/reviews';
+
+export async function getStaticPaths() {
+  const reviews = await getReviews();
+  return reviews.map((review) => ({ params: { slug: review.id }, props: { review } }));
+}
+
+interface Props {
+  review: Review;
+}
+const { review } = Astro.props;
+const { Content } = await render(review);
+const og = await getImage({ src: review.data.image, width: 1200, format: 'jpeg' });
+---
+
+<Base title={review.data.title} description={review.data.description} image={og.src}>
+  <article class="flex flex-col gap-6">
+    <Window variant="ornate" as="header">
+      <div class="grid items-center gap-5 md:grid-cols-[minmax(0,420px)_1fr]">
+        <Image
+          src={review.data.image}
+          alt={`${review.data.title} cover art`}
+          widths={[420, 840]}
+          sizes="(min-width: 768px) 420px, 100vw"
+          class="aspect-video w-full border-2 border-gold object-cover"
+          loading="eager"
+        />
+        <div>
+          <h1 class="text-3xl leading-tight sm:text-4xl">{review.data.title}</h1>
+          <p class="mt-1 font-pixel text-sm text-ink-dim">
+            <time datetime={review.data.date.toISOString()}>{formatDate(review.data.date)}</time>
+          </p>
+          <div class="mt-3"><StarRating rating={review.data.rating} /></div>
+          <p class="mt-1 font-pixel text-sm text-ink-dim">Personal rating</p>
+          <p class="mt-3 text-lg italic text-ink">“{review.data.description}”</p>
+        </div>
+      </div>
+    </Window>
+
+    <aside
+      class="flex items-start gap-3 border-2 border-gold/70 bg-sea-deep/90 px-4 py-3 font-pixel shadow-[0_0_0_2px_var(--color-plum-edge),4px_4px_0_2px_rgb(0_0_0/0.4)]"
+    >
+      <span class="text-gold" aria-hidden="true">▼</span>
+      <p>These are personal opinions and not professional reviews. Take them with a grain of salt.</p>
+    </aside>
+
+    <Window as="div">
+      <div class="prose-pixel mx-auto py-2">
+        <Content />
+      </div>
+    </Window>
+
+    <p class="font-pixel text-lg"><a href="/game-reviews/">◂ Back to the library</a></p>
+  </article>
+</Base>

@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+
+const credits = [
+  {
+    group: 'Pixel art',
+    items: [
+      {
+        name: 'Tiny Overworld',
+        author: 'Luis Zuno (ansimuz)',
+        url: 'https://ansimuz.itch.io/tiny-overworld',
+        license: 'CC0',
+        use: 'The homepage world map.',
+      },
+      {
+        name: 'Tiny RPG – Mana Soul GUI',
+        author: 'Gabriel "tiopalada" Lima',
+        url: 'https://tiopalada.itch.io/tiny-rpg-mana-soul-gui',
+        license: 'CC0 1.0',
+        use: 'Window frames and the pointing cursor.',
+      },
+    ],
+  },
+  {
+    group: 'Fonts',
+    items: [
+      {
+        name: 'Pixelify Sans',
+        author: 'Stefie Justprince',
+        url: 'https://fonts.google.com/specimen/Pixelify+Sans',
+        license: 'SIL Open Font License 1.1',
+        use: 'Headings and menus.',
+      },
+      {
+        name: 'Atkinson Hyperlegible',
+        author: 'Braille Institute of America',
+        url: 'https://www.brailleinstitute.org/freefont/',
+        license: 'SIL Open Font License 1.1',
+        use: 'Body text.',
+      },
+    ],
+  },
+  {
+    group: 'Built with',
+    items: [
+      { name: 'Astro', author: 'The Astro Technology Company', url: 'https://astro.build', license: 'MIT', use: 'Site framework.' },
+      { name: 'Tailwind CSS', author: 'Tailwind Labs', url: 'https://tailwindcss.com', license: 'MIT', use: 'Styling.' },
+    ],
+  },
+];
+---
+
+<Base title="Credits" description="Credits for the art, fonts and tools used on this site.">
+  <div class="flex flex-col gap-6">
+    <Window variant="ornate" as="header">
+      <h1 class="text-3xl tracking-wide sm:text-4xl">CREDITS</h1>
+      <p class="mt-1 text-ink-dim">
+        This site stands on the work of generous creators. Thank you! Game cover images belong to their respective
+        publishers; technology logos belong to their owners.
+      </p>
+    </Window>
+    {
+      credits.map((section) => (
+        <Window title={section.group}>
+          <ul class="flex flex-col gap-3">
+            {section.items.map((c) => (
+              <li class="border-2 border-gold/30 bg-black/20 p-3">
+                <a href={c.url} class="font-pixel text-lg" target="_blank" rel="noopener">
+                  {c.name}
+                </a>
+                <span class="text-ink-dim"> by {c.author}</span>
+                <span class="ml-2 inline-block border border-gold/60 px-1.5 font-pixel text-xs text-gold">
+                  {c.license}
+                </span>
+                <p class="text-sm text-ink-dim">{c.use}</p>
+              </li>
+            ))}
+          </ul>
+        </Window>
+      ))
+    }
+  </div>
+</Base>

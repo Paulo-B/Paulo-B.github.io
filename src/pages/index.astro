@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Window from '../components/Window.astro';
+import MenuList from '../components/MenuList.astro';
+import OverworldMap from '../components/OverworldMap.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { profile, skills, experience, certifications, education } from '../data/profile';
+
+const locations = [
+  { label: 'About', href: '#about', x: 70.7, y: 14 },
+  { label: 'Skills', href: '#skills', x: 24.7, y: 39.5 },
+  { label: 'Experience', href: '#experience', x: 68.5, y: 52.5 },
+  { label: 'Game Reviews', href: '/game-reviews/', x: 80.7, y: 69, below: true },
+];
+---
+
+<Base>
+  <div class="flex flex-col gap-6">
+    <Window variant="ornate" as="header">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-4xl leading-none tracking-wide sm:text-5xl">{profile.name.toUpperCase()}</h1>
+          <p class="mt-1 font-pixel text-lg text-gold-soft sm:text-xl">{profile.role} · {profile.location}</p>
+        </div>
+        <SocialLinks />
+      </div>
+    </Window>
+
+    <OverworldMap locations={locations} />
+
+    <Window variant="ornate" as="nav" class="md:hidden" aria-label="Destinations">
+      <p class="mb-1 font-pixel text-sm text-ink-dim">▸ Select a destination</p>
+      <MenuList items={locations.map(({ label, href }) => ({ label, href }))} />
+    </Window>
+
+    <Window id="about" title="About">
+      <p class="max-w-prose text-lg leading-relaxed">{profile.bio}</p>
+      <p class="mt-3 font-pixel"><a href="/about/">▸ Find out more</a></p>
+    </Window>
+
+    <Window id="skills" title="Skills">
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          skills.map((s) => (
+            <li class="flex gap-3 border-2 border-gold/30 bg-black/20 p-3">
+              <img src={s.logo} alt="" width="40" height="40" class="h-10 w-10 shrink-0 object-contain" loading="lazy" />
+              <div>
+                <h3 class="text-lg text-gold-soft">{s.title}</h3>
+                <p class="text-sm leading-snug text-ink-dim">{s.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </Window>
+
+    <Window id="experience" title="Experience">
+      <p class="mb-3 font-pixel text-sm text-ink-dim">Quest log · newest first</p>
+      <ol class="flex flex-col gap-3">
+        {
+          experience.map((job, i) => (
+            <li class="flex items-center gap-4 border-2 border-gold/30 bg-black/20 p-3">
+              <img
+                src={job.logo}
+                alt=""
+                width="56"
+                height="56"
+                class="h-14 w-14 shrink-0 rounded-sm bg-white object-contain p-1"
+                loading="lazy"
+              />
+              <div class="min-w-0">
+                <h3 class="text-lg text-gold-soft">{job.title}</h3>
+                <p>{job.company}</p>
+                <p class="font-pixel text-sm text-ink-dim">
+                  {job.duration}
+                  {i === 0 && <span class="ml-2 text-gold">★ Active quest</span>}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Window>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <Window id="certifications" title="Achievements">
+        <ul class="flex flex-col gap-3">
+          {
+            certifications.map((c) => (
+              <li>
+                <a
+                  href={c.url}
+                  class="flex items-center gap-4 text-ink no-underline hover:text-gold-soft"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <img src={c.image} alt="" width="72" height="72" class="h-18 w-18 shrink-0" loading="lazy" />
+                  <span>
+                    <span class="block font-pixel text-sm text-gold">◆ Achievement unlocked</span>
+                    <span class="font-pixel text-lg">{c.title}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Window>
+
+      <Window id="education" title="Education">
+        <ul class="flex flex-col gap-3">
+          {
+            education.map((e) => (
+              <li class="flex items-center gap-4">
+                <img
+                  src={e.image}
+                  alt=""
+                  width="64"
+                  height="64"
+                  class="h-16 w-16 shrink-0 rounded-sm bg-white object-contain p-1"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 class="text-lg text-gold-soft">{e.title}</h3>
+                  <p>{e.academy}</p>
+                  <p class="font-pixel text-sm text-ink-dim">{e.year}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </Window>
+    </div>
+  </div>
+</Base>

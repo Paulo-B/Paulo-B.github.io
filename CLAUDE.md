@@ -1,87 +1,73 @@
 # Paulo Bento's Site — CLAUDE.md
 
-This is a Hugo static site deployed to GitHub Pages via GitHub Actions on push to `main`.
-Theme: `hugo-developer-portfolio` (git submodule at `themes/hugo-developer-portfolio/`).
-**Never modify files inside `themes/`** — use Hugo's layout override system instead.
+Astro + Tailwind CSS v4 static site with a 16-bit RPG look, deployed to GitHub Pages via GitHub Actions on push to `main`.
+Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 
 ## Directory Structure
 
 | Path | Purpose |
 |---|---|
-| `hugo.toml` | Site config: baseURL, nav menu, plugins, markup settings |
-| `data/homepage.yml` | All homepage content: banner, social links, skills, experience, certifications, education, portfolio |
-| `content/about/_index.md` | About page copy |
-| `content/blog/` | Blog posts (one `.md` file per post) |
-| `content/game-reviews/` | Game review posts (one `.md` file per review) |
-| `layouts/game-reviews/` | Custom layouts for the game-reviews section (overrides theme) |
-| `static/images/` | Static images served at `/images/` |
-| `static/images/game-reviews/` | Cover images for game reviews |
-| `public/` | Hugo build output — do not edit, committed for reference only |
+| `astro.config.mjs` | Site URL, build format, Tailwind Vite plugin |
+| `src/data/profile.ts` | All homepage content: name, role, social links, bio, skills, experience, certifications, education |
+| `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
+| `src/content/about.md` | About page text |
+| `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
+| `src/assets/covers/` | Review cover images (optimised automatically at build) |
+| `src/assets/pixel/` | Map image, window frames, cursor sprite |
+| `src/pages/` | Routes: `/`, `/about/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404` |
+| `src/components/` | `Window`, `MenuList`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
+| `src/layouts/Base.astro` | `<head>`, top nav, footer |
+| `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, prose styles |
+| `public/` | Favicons, manifest, skill/company logos (served as-is) |
+| `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
+| `scripts/check-links.mjs` | Verifies internal links in `dist/` |
 
 ## How to Build Locally
 
 ```bash
-hugo server -D   # serve with drafts, hot-reload at http://localhost:1313
-hugo --gc        # production build into public/
+npm install
+npm run dev                          # http://localhost:4321 with hot reload
+npm run build && npm run check:links # what CI runs
 ```
-
-Hugo v0.126.0 extended is used in CI. Local version should be >= 0.126.0.
 
 ## Post Dates
 
-For every new blog post or game review, set `date:` to **today at midnight UTC**: `YYYY-MM-DDT00:00:00Z`, using the UTC date (`date -u +%F`).
-Hugo skips future-dated content, so a later time (e.g. `T10:00:00Z`) can keep the post from publishing on push.
-
-## How to Add a Blog Post
-
-Create `content/blog/my-post-title.md`:
-
-```markdown
----
-title: "My Post Title"
-date: 2026-06-12T00:00:00Z
-description: "One-line summary shown in the blog card."
-author: "Paulo Bento"
-type: "post"
----
-
-Post content in Markdown.
-```
+For every new game review, set `date:` to **today at midnight UTC**: `YYYY-MM-DDT00:00:00Z`, using the UTC date (`date -u +%F`).
+Reviews are sorted newest first by this date.
 
 ## How to Add a Game Review
 
-1. Add a cover image to `static/images/game-reviews/game-slug.jpg`
-2. Create `content/game-reviews/game-slug.md`:
+1. Add a cover image to `src/assets/covers/game-slug.jpg` (16:9 works best).
+2. Create `src/content/reviews/game-slug.md`:
 
 ```markdown
 ---
 title: "Game Title"
-date: 2026-06-12T00:00:00Z
-description: "One-line tagline shown on the card."
-image: "/images/game-reviews/game-slug.jpg"
+date: 2026-11-28T00:00:00Z
+description: "One-line tagline shown in the library and on the review page."
+image: "../../assets/covers/game-slug.jpg"
 rating: 8
 ---
 
 Written review in Markdown.
 ```
 
-Rating is 1-10. A disclaimer ("personal opinions, not professional reviews") is automatically shown on every review page.
+`rating` is 1–10 in steps of 0.5. Add `draft: true` to hide a review. The disclaimer ("personal opinions, not professional reviews") is shown automatically on every review page.
 
 ## How to Update Professional Info
 
-All sections are in `data/homepage.yml`:
+Edit `src/data/profile.ts` (typed — `npm run build` catches mistakes). Put new logos in `public/logos/` and reference them as `/logos/<file>`.
 
-| Key | What it controls |
-|---|---|
-| `banner.title` | The large heading on the homepage |
-| `social` | Social media links (linkedin, github, etc.) |
-| `about.content` | Short bio shown below social icons |
-| `skill.item` | Skills grid — each item has `title`, `logo`, `description` |
-| `experience.item` | Experience cards — `logo`, `title`, `company`, `duration` |
-| `certifications.item` | Certification badges — `title`, `image`, `url` |
-| `education.item` | Education cards — `title`, `year`, `academy`, `image` |
-| `portfolio.item` | Projects shown on homepage — `title`, `image`, `description`, `tools`, `link` |
+## Overworld Map
+
+The homepage map is a pre-rendered PNG. To change it, edit `scripts/compose-map.py` and run `python3 scripts/compose-map.py` (needs Pillow).
+If a building moves, update the label `x`/`y` percentages in `src/pages/index.astro` (`locations`).
+
+## Credits
+
+Always credit third-party assets (art, fonts, icons) on `src/pages/credits.astro`, even when the license is CC0.
 
 ## Deployment
 
-Push to `main`. GitHub Actions (`.github/workflows/hugo.yaml`) builds with Hugo and deploys to GitHub Pages automatically. No manual steps needed.
+Push to `main`. `.github/workflows/deploy.yml` builds with `withastro/action` (type check, schema check, link check) and deploys to GitHub Pages.
+GitHub repo setting **Pages → Source** must be **GitHub Actions**.

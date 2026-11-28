@@ -1,0 +1,93 @@
+---
+// "Library catalogue": item list (left) + detail window (right).
+// Without JS every list item is a plain link and the newest review's details are shown.
+// With JS, hovering/focusing an item (or using ↑/↓) swaps the detail panel.
+import { Image } from 'astro:assets';
+import Window from './Window.astro';
+import StarRating from './StarRating.astro';
+import type { Review } from '../lib/reviews';
+
+interface Props {
+  reviews: Review[];
+}
+const { reviews } = Astro.props;
+const href = (r: Review) => `/game-reviews/${r.id}/`;
+---
+
+<div class="catalogue grid gap-6 md:grid-cols-[1.1fr_1fr]">
+  <Window as="nav" aria-label="Reviews">
+    <p class="mb-2 font-pixel text-sm text-ink-dim">{reviews.length} tomes · newest first</p>
+    <ol class="flex flex-col" data-catalogue-list>
+      {
+        reviews.map((r, i) => (
+          <li>
+            <a
+              href={href(r)}
+              data-index={i}
+              aria-current={i === 0 ? 'true' : undefined}
+              class="catalogue-item group flex items-center gap-2 px-2 py-2 font-pixel text-lg text-ink no-underline hover:text-gold-soft aria-[current=true]:bg-gold/15 aria-[current=true]:text-gold-soft"
+            >
+              <span
+                class="cursor cursor-sm opacity-0 group-hover:opacity-100 group-aria-[current=true]:opacity-100"
+                aria-hidden="true"
+              />
+              <span class="min-w-0 flex-1 truncate">{r.data.title}</span>
+              <span class="shrink-0 text-gold">{r.data.rating}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </Window>
+
+  <div class="md:sticky md:top-6 md:self-start">
+    {
+      reviews.map((r, i) => (
+        <Window as="article" class="catalogue-detail" data-index={i} hidden={i !== 0}>
+          <a href={href(r)} class="block" tabindex="-1">
+            <Image
+              src={r.data.image}
+              alt={`${r.data.title} cover art`}
+              widths={[480, 800]}
+              sizes="(min-width: 768px) 480px, 100vw"
+              class="aspect-video w-full border-2 border-gold object-cover"
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          </a>
+          <h2 class="mt-3 text-2xl text-ink">{r.data.title}</h2>
+          <StarRating rating={r.data.rating} />
+          <p class="mt-2 text-ink-dim">{r.data.description}</p>
+          <p class="mt-3 font-pixel text-lg">
+            <a href={href(r)}>▸ Read review</a>
+          </p>
+        </Window>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-catalogue-list]');
+  const items = [...document.querySelectorAll<HTMLAnchorElement>('.catalogue-item')];
+  const details = [...document.querySelectorAll<HTMLElement>('.catalogue-detail')];
+
+  function select(index: number) {
+    items.forEach((el, i) => el.setAttribute('aria-current', String(i === index)));
+    details.forEach((el, i) => (el.hidden = i !== index));
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener('mouseenter', () => select(i));
+    item.addEventListener('focus', () => select(i));
+  });
+
+  list?.addEventListener('keydown', (e) => {
+    const current = items.findIndex((el) => el === document.activeElement);
+    if (current < 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = (current + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next].focus();
+    }
+  });
+</script>
