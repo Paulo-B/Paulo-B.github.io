@@ -48,7 +48,7 @@ const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' }
         </div>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-sea-deep/80 px-4 py-3 sm:px-6">
           <StarRating rating={review.data.rating} />
-          <time class="font-pixel text-sm text-ink-dim" datetime={review.data.date.toISOString()}>
+          <time class="font-pixel text-[0.95rem] text-ink-dim" datetime={review.data.date.toISOString()}>
             {formatDate(review.data.date)}
           </time>
           <p class="text-lg italic sm:ml-auto">“{review.data.description}”</p>
@@ -58,7 +58,7 @@ const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' }
 
     <Window as="div">
       <div class="prose-pixel mx-auto max-w-[88ch]">
-        <p class="!mt-0 flex gap-2 font-pixel text-sm text-ink-dim">
+        <p class="!mt-0 flex gap-2 font-pixel text-[0.95rem] text-ink-dim">
           <span class="text-gold" aria-hidden="true">▼</span>
           These are personal opinions and not professional reviews. Take them with a grain of salt.
         </p>

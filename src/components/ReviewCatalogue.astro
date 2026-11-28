@@ -16,7 +16,7 @@ const href = (r: Review) => `/game-reviews/${r.id}/`;
 
 <div class="catalogue grid gap-6 md:grid-cols-[1.1fr_1fr]">
   <Window as="nav" aria-label="Reviews">
-    <p class="mb-2 font-pixel text-sm text-ink-dim">{reviews.length} tomes · newest first</p>
+    <p class="mb-2 font-pixel text-[0.95rem] text-ink-dim">{reviews.length} tomes · newest first</p>
     <ol class="flex flex-col" data-catalogue-list>
       {
         reviews.map((r, i) => (
