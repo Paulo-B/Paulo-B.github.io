@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Window from '../components/Window.astro';
+import Banner from '../components/Banner.astro';
 
 const credits = [
   {
@@ -53,13 +54,13 @@ const credits = [
 
 <Base title="Credits" description="Credits for the art, fonts and tools used on this site.">
   <div class="flex flex-col gap-6">
-    <Window variant="ornate" as="header">
+    <Banner>
       <h1 class="text-3xl tracking-wide sm:text-4xl">CREDITS</h1>
       <p class="mt-1 text-ink-dim">
         This site stands on the work of generous creators. Thank you! Game cover images belong to their respective
         publishers; technology logos belong to their owners.
       </p>
-    </Window>
+    </Banner>
     {
       credits.map((section) => (
         <Window title={section.group}>

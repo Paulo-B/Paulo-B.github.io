@@ -1,0 +1,20 @@
+---
+// Page banner for inner pages: an ornate window whose top row holds the site name (home link)
+// and the main navigation, followed by the page's own header content (slot).
+// The homepage has its own banner layout in src/pages/index.astro.
+import Window from './Window.astro';
+import NavLinks from './NavLinks.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<Window variant="ornate" as="header" class={className}>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b-2 border-gold/25 pb-2">
+    <a href="/" class="font-pixel text-lg tracking-wider text-gold no-underline hover:text-gold-soft">PAULO BENTO</a>
+    <nav aria-label="Main"><NavLinks /></nav>
+  </div>
+  <slot />
+</Window>
