@@ -9,7 +9,7 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 |---|---|
 | `astro.config.mjs` | Site URL, build format, Tailwind Vite plugin |
 | `src/data/nav.ts` | Main navigation items (Home/About/Reviews) used by every banner |
-| `src/data/profile.ts` | All homepage content: name, role, social links, bio, skills, experience, certifications, education |
+| `src/data/profile.ts` | Homepage content: name, role, social links, skills, experience, certifications, education; `bio` is the default meta description |
 | `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
 | `src/content/about.md` | About page text |
 | `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
