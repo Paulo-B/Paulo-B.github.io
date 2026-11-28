@@ -56,16 +56,16 @@ const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' }
       </div>
     </Banner>
 
-    <Window as="div" class="mx-auto w-full max-w-4xl">
-      <p class="mb-4 flex gap-2 font-pixel text-sm text-ink-dim">
-        <span class="text-gold" aria-hidden="true">▼</span>
-        These are personal opinions and not professional reviews. Take them with a grain of salt.
-      </p>
-      <div class="prose-pixel">
+    <Window as="div">
+      <div class="prose-pixel mx-auto max-w-[78ch]">
+        <p class="!mt-0 flex gap-2 font-pixel text-sm text-ink-dim">
+          <span class="text-gold" aria-hidden="true">▼</span>
+          These are personal opinions and not professional reviews. Take them with a grain of salt.
+        </p>
         <Content />
       </div>
     </Window>
 
-    <p class="mx-auto w-full max-w-4xl font-pixel text-lg"><a href="/game-reviews/">◂ Back to the library</a></p>
+    <p class="font-pixel text-lg"><a href="/game-reviews/">◂ Back to the library</a></p>
   </article>
 </Base>
