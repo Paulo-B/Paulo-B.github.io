@@ -38,7 +38,7 @@ Reviews are sorted newest first by this date.
 
 ## How to Add a Game Review
 
-1. Add a cover image to `src/assets/covers/game-slug.jpg` (16:9 works best).
+1. Add a cover image to `src/assets/covers/game-slug.jpg` (any shape; it is shown at its own size, never enlarged, so 460px+ wide looks best).
 2. Create `src/content/reviews/game-slug.md`:
 
 ```markdown
