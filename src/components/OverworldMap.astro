@@ -99,13 +99,13 @@ const tilePct = (32 / (352 + 32)) * 100;
     }
   }
   .map-glow {
-    background: radial-gradient(circle, rgb(255 216 138 / 0.7) 0%, rgb(240 192 96 / 0.32) 40%, transparent 70%);
+    background: radial-gradient(circle, rgb(255 216 138 / 0.35) 0%, rgb(240 192 96 / 0.15) 40%, transparent 70%);
     mix-blend-mode: screen;
     animation: map-glow-pulse 1.6s ease-in-out infinite alternate;
   }
   @keyframes map-glow-pulse {
     to {
-      filter: brightness(1.35);
+      filter: brightness(1.15);
     }
   }
   @media (prefers-reduced-motion: reduce) {
