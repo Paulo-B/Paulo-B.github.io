@@ -1,9 +1,8 @@
 @import 'tailwindcss';
 @import '@fontsource/pixelify-sans/400.css';
 @import '@fontsource/pixelify-sans/700.css';
-@import '@fontsource/atkinson-hyperlegible/400.css';
-@import '@fontsource/atkinson-hyperlegible/400-italic.css';
-@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource-variable/literata/wght.css';
+@import '@fontsource-variable/literata/wght-italic.css';
 
 @theme {
   --color-sea: #1e445e;
@@ -19,7 +18,7 @@
 
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
   --font-pixel--font-feature-settings: 'liga' 0, 'calt' 0; /* its 'fi' ligature renders as 'A' */
-  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-body: 'Literata Variable', Georgia, serif;
 }
 
 @layer base {
@@ -204,8 +203,8 @@
 
   /* Long-form review/about text. */
   .prose-pixel {
-    @apply font-body text-[1.075rem] leading-[1.75] text-ink;
-    max-width: 70ch;
+    @apply font-body text-[1.175rem] leading-[1.8] text-ink;
+    max-width: 72ch;
   }
   .prose-pixel p,
   .prose-pixel ul,

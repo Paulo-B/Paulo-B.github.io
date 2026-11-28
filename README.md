@@ -32,4 +32,4 @@ message if an image doesn't meet these requirements (checked in `src/lib/reviews
 
 Pixel art: [Tiny Overworld](https://ansimuz.itch.io/tiny-overworld) by ansimuz (CC0) and
 [Tiny RPG – Mana Soul GUI](https://tiopalada.itch.io/tiny-rpg-mana-soul-gui) by Gabriel "tiopalada" Lima (CC0).
-Fonts: Pixelify Sans and Atkinson Hyperlegible (SIL OFL 1.1). Full list on the site's `/credits/` page.
+Fonts: Pixelify Sans and Literata (SIL OFL 1.1). Full list on the site's `/credits/` page.
