@@ -118,7 +118,7 @@ export const experience: Job[] = [
   {
     title: 'System Administrator/Devops Engineer',
     company: 'Eurotux',
-    logo: '/logos/eurotux.jpg',
+    logo: '/logos/eurotux.png',
     duration: 'October 2020 - January 2024',
   },
 ];
@@ -187,7 +187,7 @@ export const journey: Role[] = [
   {
     title: 'System Administrator / DevOps Engineer',
     company: 'Eurotux',
-    logo: '/logos/eurotux.jpg',
+    logo: '/logos/eurotux.png',
     location: 'Braga, Portugal',
     period: 'Mar 2022 – Jan 2024',
     highlights: [
@@ -203,7 +203,7 @@ export const journey: Role[] = [
   {
     title: 'Junior System Administrator / Junior DevOps Engineer',
     company: 'Eurotux',
-    logo: '/logos/eurotux.jpg',
+    logo: '/logos/eurotux.png',
     location: 'Braga, Portugal',
     period: 'Jul 2021 – Mar 2022',
     highlights: [
@@ -217,7 +217,7 @@ export const journey: Role[] = [
   {
     title: 'Intern',
     company: 'Eurotux',
-    logo: '/logos/eurotux.jpg',
+    logo: '/logos/eurotux.png',
     location: 'Braga, Portugal',
     period: 'Oct 2020 – Jul 2021',
     highlights: [
