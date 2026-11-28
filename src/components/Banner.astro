@@ -2,14 +2,11 @@
 // The ornate header window at the top of every page.
 //
 //   ┌──────────────────────────────────────────────────────┐
-//   │ [PAULO BENTO]                    Home  About  Reviews │  ← brand link (optional) + main nav
-//   │ <default slot: page heading>          <actions slot> │
+//   │ <default slot: page heading>   Home  About  Reviews  │  ← main nav
+//   │                                      <actions slot>  │
 //   │ <body slot: full-width extra content>                │
 //   └──────────────────────────────────────────────────────┘
 //
-// Props:
-//   brand — show the small "PAULO BENTO" home link above the heading (default true;
-//           the homepage turns it off because its heading already is the name).
 // Slots:
 //   default — page heading (h1 + subtitle)
 //   actions — right-hand extras under the nav (e.g. social links)
@@ -17,28 +14,16 @@
 import Window from './Window.astro';
 import MenuList from './MenuList.astro';
 import { mainNav } from '../data/nav';
-import { profile } from '../data/profile';
 
 interface Props {
-  brand?: boolean;
   class?: string;
 }
-const { brand = true, class: className } = Astro.props;
+const { class: className } = Astro.props;
 ---
 
 <Window variant="ornate" as="header" class={className}>
   <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
     <div class="min-w-0">
-      {
-        brand && (
-          <a
-            href="/"
-            class="mb-2 inline-block font-pixel text-base tracking-wider text-gold no-underline hover:text-gold-soft"
-          >
-            {profile.name.toUpperCase()}
-          </a>
-        )
-      }
       <slot />
     </div>
     <div class="flex flex-col items-start gap-3 sm:items-end">
