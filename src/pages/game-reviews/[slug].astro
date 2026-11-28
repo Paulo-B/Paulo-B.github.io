@@ -44,10 +44,12 @@ const og = await getImage({ src: review.data.image, width: 1200, format: 'jpeg' 
       </div>
     </Banner>
 
-    <aside class="pixel-box pixel-box-block flex items-start gap-3 bg-sea-deep/90 px-4 py-3 font-pixel">
-      <span class="text-gold" aria-hidden="true">▼</span>
-      <p>These are personal opinions and not professional reviews. Take them with a grain of salt.</p>
-    </aside>
+    <Window as="aside">
+      <p class="flex items-start gap-3 font-pixel">
+        <span class="text-gold" aria-hidden="true">▼</span>
+        These are personal opinions and not professional reviews. Take them with a grain of salt.
+      </p>
+    </Window>
 
     <Window as="div">
       <div class="prose-pixel mx-auto py-2">

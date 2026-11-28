@@ -18,7 +18,7 @@ Design spec: `docs/superpowers/specs/2026-11-28-astro-16bit-redesign-design.md`.
 | `src/pages/` | Routes: `/`, `/about/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404` |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
-| `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-box` / `.pixel-button` / `.pixel-card`, prose styles |
+| `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
 | `public/` | Favicons, manifest, skill/company logos (served as-is) |
 | `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
 | `scripts/check-links.mjs` | Verifies internal links in `dist/` |
@@ -66,7 +66,7 @@ If a building moves, update the label `x`/`y` percentages in `src/pages/index.as
 
 ## Reuse
 
-Build new pages from the existing pieces instead of copying markup: `Banner` for the page header, `Window` for panels, `MenuList` for any menu, and the `.pixel-*` classes for boxes, buttons and cards.
+Build new pages from the existing pieces instead of copying markup: `Banner` for the page header, `Window` for panels, `MenuList` for any menu, and the `.pixel-*` classes (tab bars, icon slots, cards). Small UI pieces should come from the same pixel-art pack as the windows, not flat CSS boxes.
 
 ## Credits
 

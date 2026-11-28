@@ -5,6 +5,7 @@
 // x/y are percentages of the map; `below` puts the label under the point instead of above it.
 import { Image } from 'astro:assets';
 import map from '../assets/pixel/overworld-map.png';
+import Window from './Window.astro';
 
 export interface MapLocation {
   label: string;
@@ -20,9 +21,8 @@ interface Props {
 const { locations } = Astro.props;
 ---
 
-<div
-  class="pixel-box pixel-box-block relative overflow-hidden"
->
+<Window as="div" class="px-0!">
+<div class="relative">
   <Image
     src={map}
     alt="A pixel-art world map with two islands: a walled town, a tower, an arena and a library."
@@ -43,7 +43,7 @@ const { locations } = Astro.props;
         >
           <a
             href={loc.href}
-            class="pixel-button relative px-2 py-0.5 text-base lg:text-lg"
+            class="pixel-tab relative text-base text-ink no-underline hover:text-gold-soft lg:text-lg"
           >
             <span class="cursor cursor-sm absolute top-1/2 right-full mr-1 -translate-y-1/2" aria-hidden="true" />
             {loc.label}
@@ -53,3 +53,4 @@ const { locations } = Astro.props;
     }
   </ul>
 </div>
+</Window>
