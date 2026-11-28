@@ -12,7 +12,7 @@ interface Props {
 const { items, class: className = '' } = Astro.props;
 ---
 
-<ul class:list={['menu-list font-pixel text-lg', className]}>
+<ul class:list={['cursor-menu menu-list font-pixel text-lg', className]}>
   {
     items.map((item) => (
       <li>
@@ -21,13 +21,7 @@ const { items, class: className = '' } = Astro.props;
           class="group flex items-center gap-2 py-1 text-ink no-underline hover:text-gold-soft"
           aria-current={item.current ? 'page' : undefined}
         >
-          <span
-            class:list={[
-              'cursor cursor-sm',
-              item.current ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
-            ]}
-            aria-hidden="true"
-          />
+          <span class="cursor cursor-sm" aria-hidden="true" />
           {item.label}
         </a>
       </li>

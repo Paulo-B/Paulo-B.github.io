@@ -31,7 +31,7 @@ const { locations } = Astro.props;
     format="png"
     loading="eager"
   />
-  <ul class="hidden md:block">
+  <ul class="cursor-menu hidden md:block">
     {
       locations.map((loc) => (
         <li
@@ -43,9 +43,9 @@ const { locations } = Astro.props;
         >
           <a
             href={loc.href}
-            class="group flex items-center gap-1.5 whitespace-nowrap border-2 border-gold bg-plum px-2 py-0.5 font-pixel text-base text-ink no-underline shadow-[0_0_0_2px_var(--color-plum-edge),3px_3px_0_2px_rgb(0_0_0/0.45)] transition-transform hover:-translate-y-0.5 hover:text-gold-soft lg:text-lg"
+            class="group relative flex items-center whitespace-nowrap border-2 border-gold bg-plum px-2 py-0.5 font-pixel text-base text-ink no-underline shadow-[0_0_0_2px_var(--color-plum-edge),3px_3px_0_2px_rgb(0_0_0/0.45)] transition-transform hover:-translate-y-0.5 hover:text-gold-soft lg:text-lg"
           >
-            <span class="cursor cursor-sm" aria-hidden="true" />
+            <span class="cursor cursor-sm absolute top-1/2 right-full mr-1 -translate-y-1/2" aria-hidden="true" />
             {loc.label}
           </a>
         </li>

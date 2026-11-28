@@ -18,7 +18,7 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<ul class:list={['flex items-center gap-1 font-pixel sm:gap-3', className]}>
+<ul class:list={['cursor-menu flex items-center gap-1 font-pixel sm:gap-3', className]}>
   {
     nav.map((item) => (
       <li>
@@ -27,13 +27,7 @@ const isCurrent = (href: string) => {
           class="group flex items-center gap-1 px-1 text-ink no-underline hover:text-gold-soft"
           aria-current={isCurrent(item.href) ? 'page' : undefined}
         >
-          <span
-            class:list={[
-              'cursor cursor-sm hidden sm:inline-block',
-              isCurrent(item.href) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-            ]}
-            aria-hidden="true"
-          />
+          <span class="cursor cursor-sm hidden sm:inline-block" aria-hidden="true" />
           {item.label}
         </a>
       </li>
