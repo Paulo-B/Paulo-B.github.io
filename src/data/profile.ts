@@ -49,20 +49,17 @@ export const skills: Skill[] = [
   {
     title: 'Azure',
     logo: '/logos/azure.png',
-    description:
-      'Experience with most of the fundamental services like VMs, Vnets, Dns Zones, Private Links, Endpoints, AKS, Container Apps, Functions Apps, etc.',
+    description: 'VMs, VNets, DNS zones, Private Link and endpoints, AKS, Container Apps and Function Apps.',
   },
   {
     title: 'AWS',
     logo: '/logos/aws.svg',
-    description:
-      'Experience with most of the fundamental services like EC2, ECS, EKS, VPC, ALB, NLB, TGW, Route53, etc.',
+    description: 'EC2, ECS, EKS, VPC, ALB/NLB, Transit Gateway, Route 53 and more.',
   },
   {
     title: 'K8S',
     logo: '/logos/kubernetes.png',
-    description:
-      'Experience with various flavours of K8s, including Rancher on-prem, EKS and AKS. Managing, creating, administrating clusters.',
+    description: 'Building and running clusters across Rancher on-prem, EKS and AKS.',
   },
   {
     title: 'GitOps',
@@ -72,13 +69,12 @@ export const skills: Skill[] = [
   {
     title: 'CI/CD',
     logo: '/logos/git.svg',
-    description:
-      'Developing complex and re-usable pipelines in GitLab CI, Azure DevOps and GitHub. Some experience with classic pipelines and Azure DevOps administration.',
+    description: 'Reusable pipelines in GitLab CI, Azure DevOps and GitHub, plus Azure DevOps administration.',
   },
   {
     title: 'OpenTofu (Terraform)',
     logo: '/logos/terraform.svg',
-    description: 'Manage infrastructure as Code with Terraform/OpenTofu',
+    description: 'Infrastructure as code with OpenTofu and Terraform.',
   },
   {
     title: 'Ansible',
@@ -93,24 +89,22 @@ export const skills: Skill[] = [
   {
     title: 'Linux & Windows Server',
     logo: '/logos/linux.svg',
-    description:
-      'Administering and troubleshooting Linux (RHEL, Gentoo) and Windows Server, including networking and performance issues.',
+    description: 'Administering and troubleshooting RHEL, Gentoo and Windows Server.',
   },
   {
     title: 'Python',
     logo: '/logos/python.svg',
-    description: 'Experience with creating automation and scripts with Python.',
+    description: 'Automation and tooling scripts.',
   },
   {
     title: 'Go',
     logo: '/logos/go.png',
-    description: 'Experience with some smaller projects and personal projects',
+    description: 'Smaller tools and personal projects.',
   },
   {
     title: 'Bash',
     logo: '/logos/bash.svg',
-    description:
-      'Experience doing mid complexity scripts. Sincerily, if it gets too complicated I would prefer to use Python for scripting',
+    description: 'Everyday scripting — until it gets complicated, then Python.',
   },
 ];
 
