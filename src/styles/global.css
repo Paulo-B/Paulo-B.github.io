@@ -68,27 +68,32 @@
     border-color: transparent;
     image-rendering: pixelated;
   }
+  /* Alignment: the ornate sprite's visible edge sits 6 sprite-px inside its box, the plain
+     sprite's 1 sprite-px. A negative inline margin on the ornate window lines both visible edges
+     up, and the paddings make the content of both start at the same x.
+     Sprites are drawn at whole-pixel scales only (2x desktop, 1x phone) to stay crisp. */
   .window-ornate {
     border-width: 40px;
     border-image: url('../assets/pixel/frame-ornate.png') 24 fill / 48px stretch;
-    padding: 0 0.25rem;
+    margin-inline: -10px; /* (6 - 1) sprite-px × 2 */
+    padding: 0 4px; /* content at -10 + 40 + 4 = 34px */
   }
   .window-plain {
     border-width: 28px;
     border-image: url('../assets/pixel/frame-plain.png') 18 fill / 36px stretch;
-    padding: 0 0.25rem;
+    padding: 0 6px; /* content at 28 + 6 = 34px */
   }
   @media (max-width: 640px) {
     .window-ornate {
-      border-width: 30px;
-      border-image-width: 36px;
-      border-image-slice: 24 fill;
-      padding: 0;
+      border-width: 26px;
+      border-image-width: 24px;
+      margin-inline: -5px; /* (6 - 1) sprite-px × 1 */
+      padding: 0 2px; /* content at -5 + 26 + 2 = 23px */
     }
     .window-plain {
       border-width: 20px;
-      border-image-width: 27px;
-      padding: 0;
+      border-image-width: 18px;
+      padding: 0 3px; /* content at 20 + 3 = 23px */
     }
   }
 
@@ -121,6 +126,15 @@
   /* Gold-bordered box with a hard pixel drop shadow (disclaimer, map frame). */
   .pixel-box {
     @apply border-2 border-gold shadow-[0_0_0_2px_var(--color-plum-edge),4px_4px_0_2px_rgb(0_0_0/0.4)];
+  }
+  /* Full-width pixel boxes: inset so their outer ring lines up with the window frames. */
+  .pixel-box-block {
+    margin-inline: 4px;
+  }
+  @media (max-width: 640px) {
+    .pixel-box-block {
+      margin-inline: 3px;
+    }
   }
   /* Small clickable pixel button (social links, map labels). */
   .pixel-button {
