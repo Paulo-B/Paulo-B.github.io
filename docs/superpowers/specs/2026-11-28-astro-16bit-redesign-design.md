@@ -1,8 +1,33 @@
 # Astro + Tailwind 16-bit Redesign — Design
 
-> **Historical document.** This is the original plan for the Astro migration (2026-11-28). The site
-> evolved a lot during review afterwards (About merged into the homepage, nav tab, hero review pages,
-> Literata, etc.). For how the site works today, see `README.md` and the code itself.
+> **Initial design, kept for history.** This is the design agreed on 2026-11-28, before the migration was built.
+> The site changed a lot during review and afterwards, so the sections below are **not** a description of the
+> current site. For how the site works today, see `README.md`, `CLAUDE.md` and the code.
+> The main differences are listed in **What changed since** below; the rest of the document is left as written.
+
+## What changed since
+
+Checked against the code on 2026-12-02.
+
+- **About:** no separate About page or profile photo. The About text is on the homepage (`#about`), next to new
+  Languages and Education windows; `/about/` redirects to `/#about`.
+- **Navigation:** not in `Base.astro`. Every page starts with a `Banner` window, and the nav (Home, Reviews) hangs
+  as a tab on its top edge. Items live in `src/data/nav.ts`.
+- **Fonts:** body text is Literata, not Atkinson Hyperlegible. Pixelify Sans is unchanged.
+- **Profile data:** `src/data/profile.ts` (typed TypeScript), not `profile.yml`. Experience is grouped by
+  employer, with several roles each; `languages` was added. Certifications are titled "Achievements".
+- **Map:** 352×172, not 352×200. Labels and the mobile menu switch at the `lg` breakpoint, not `md`.
+- **Reviews:** each review also has a `hero` image (full-width header) and a transparent `logo` shown over it,
+  replacing the cover in the header. Image sizes and formats are checked at build time (`src/lib/reviews.ts`).
+  The disclaimer is one "▼" line at the top of the body, not a separate dialogue box. Review pages have
+  newer/older links (`ReviewPager`) and a back link at the top and bottom.
+- **New pages:** `/privacy/` and the review feed `/rss.xml`. The footer links Credits, Privacy and RSS.
+- **Search and sharing:** sitemap with `<lastmod>` dates, canonical URLs, Open Graph tags, schema.org `WebSite`
+  and `Review` structured data, descriptive meta descriptions, and a link-preview image cropped from each
+  review's hero.
+- **Analytics:** GoatCounter was added (listed as out of scope below).
+- **Deploy:** the workflow also builds pull requests (checks only), runs the link check, pings the WebSub hub
+  when the RSS feed changes, and submits changed pages to IndexNow.
 
 **Date:** 2026-11-28
 **Branch:** `redesign/astro`
