@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -14,7 +15,7 @@ const {
   image = '/og-image.png', // default link-preview image (scripts/make-og-image.sh)
 } = Astro.props;
 
-const siteName = "Paulo Bento's Lair";
+const siteName = site.name;
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const canonicalHome = new URL('/', Astro.site).href;
 const isHome = Astro.url.pathname === '/';
@@ -40,7 +41,7 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:site_name" content={siteName} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#14122b" />
+    <meta name="theme-color" content={site.themeColor} />
     <meta name="robots" content="max-image-preview:large" />
     <meta name="google-site-verification" content="2yWS49O1ExLO78q0s5_5wT2SIx59wEta7tJzT79wbdQ" />
     <meta name="msvalidate.01" content="20ED8E826CB79DE53B5C37DD031D3A4D" />

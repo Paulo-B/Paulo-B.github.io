@@ -8,18 +8,20 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | Path | Purpose |
 |---|---|
 | `astro.config.mjs` | Site URL, build format, Tailwind Vite plugin |
-| `src/data/nav.ts` | Main navigation items (Home/About/Reviews) used by every banner |
+| `src/data/site.ts` | Site name, short name and theme colour (page titles, RSS feed, web app manifest) |
+| `src/data/nav.ts` | Main navigation items (Home/Reviews) used by every banner |
 | `src/data/profile.ts` | Homepage content: name, role, social links, skills, experience, certifications, education; `bio` is the default meta description |
 | `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
+| `src/lib/paths.ts` | Reviews folder (`REVIEWS_DIR`) and review URL pattern (`reviewPath`), shared with `astro.config.mjs` |
 | `src/content/about.md` | About text shown on the homepage (`#about`) |
 | `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
-| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/privacy/`, `/rss.xml` (review feed), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
+| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/privacy/`, `/rss.xml` (review feed), `/site.webmanifest` (built from `src/data/site.ts`), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
-| `public/` | Favicons, manifest, skill/company logos (served as-is) |
+| `public/` | Favicons, skill/company logos (served as-is) |
 | `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
 | `scripts/check-links.mjs` | Verifies internal links in `dist/` |
 | `scripts/indexnow-changed.mjs` | Lists pages that changed versus the live site, for the IndexNow submission in the deploy workflow |

@@ -1,9 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { REVIEWS_DIR } from './lib/paths';
 
 const reviews = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
+  loader: glob({ pattern: '**/*.md', base: REVIEWS_DIR }),
   // Image size/format requirements are checked in src/lib/reviews.ts (checkImages).
   schema: ({ image }) =>
     z.object({

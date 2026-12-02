@@ -2,7 +2,7 @@
 // "Previous / next review" navigation at the end of a review page.
 // Reviews are ordered newest first: "newer" sits on the left, "older" on the right.
 import { Image } from 'astro:assets';
-import type { Review } from '../lib/reviews';
+import { reviewUrl, type Review } from '../lib/reviews';
 
 interface Props {
   newer?: Review;
@@ -20,7 +20,7 @@ const links = [
     <nav aria-label="More reviews" class="grid gap-4 sm:grid-cols-2">
       {links.map(({ review, label, align }) => (
         <a
-          href={`/game-reviews/${review.id}/`}
+          href={reviewUrl(review)}
           class:list={[
             'pixel-card group flex items-center gap-4 text-ink no-underline hover:text-gold-soft',
             align === 'right' && 'sm:col-start-2 sm:flex-row-reverse sm:text-right',

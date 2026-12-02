@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { reviewPath } from './paths';
 
 export type Review = CollectionEntry<'reviews'>;
 
@@ -27,6 +28,11 @@ function checkImages(review: Review) {
   if (problems.length) {
     throw new Error(`Review "${review.id}" has image problems:\n  - ${problems.join('\n  - ')}`);
   }
+}
+
+/** Site path of a review page, e.g. `/game-reviews/control/`. */
+export function reviewUrl(review: Review): string {
+  return reviewPath(review.id);
 }
 
 export function formatDate(date: Date): string {

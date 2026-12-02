@@ -3,18 +3,19 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
+import { REVIEWS_DIR, reviewPath } from './src/lib/paths';
 
 const site = 'https://paulo-b.github.io';
 
 // Sitemap <lastmod> for each published review, from its frontmatter `date`.
 // The library page gets the newest review's date. Other pages have no reliable date, so they get none.
-const reviewsDir = new URL('./src/content/reviews/', import.meta.url);
+const reviewsDir = new URL(`${REVIEWS_DIR}/`, import.meta.url);
 const lastmod = new Map();
 for (const file of readdirSync(reviewsDir).filter((f) => f.endsWith('.md'))) {
   const text = readFileSync(new URL(file, reviewsDir), 'utf8');
   const date = text.match(/^date:\s*["']?([^"'\s]+)/m)?.[1];
   if (!date || /^draft:\s*true\s*$/m.test(text)) continue;
-  lastmod.set(`${site}/game-reviews/${file.replace(/\.md$/, '')}/`, new Date(date));
+  lastmod.set(new URL(reviewPath(file.replace(/\.md$/, '')), site).href, new Date(date));
 }
 if (lastmod.size) lastmod.set(`${site}/game-reviews/`, new Date(Math.max(...lastmod.values())));
 
