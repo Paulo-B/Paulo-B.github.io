@@ -2,13 +2,35 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+const site = 'https://paulo-b.github.io';
+
+// Sitemap <lastmod> for each published review, from its frontmatter `date`.
+// The library page gets the newest review's date. Other pages have no reliable date, so they get none.
+const reviewsDir = new URL('./src/content/reviews/', import.meta.url);
+const lastmod = new Map();
+for (const file of readdirSync(reviewsDir).filter((f) => f.endsWith('.md'))) {
+  const text = readFileSync(new URL(file, reviewsDir), 'utf8');
+  const date = text.match(/^date:\s*["']?([^"'\s]+)/m)?.[1];
+  if (!date || /^draft:\s*true\s*$/m.test(text)) continue;
+  lastmod.set(`${site}/game-reviews/${file.replace(/\.md$/, '')}/`, new Date(date));
+}
+if (lastmod.size) lastmod.set(`${site}/game-reviews/`, new Date(Math.max(...lastmod.values())));
 
 export default defineConfig({
-  site: 'https://paulo-b.github.io',
+  site,
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   // The About page was merged into the homepage; keep old links working.
   redirects: { '/about': '/#about' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const date = lastmod.get(item.url);
+        return date ? { ...item, lastmod: date.toISOString() } : item;
+      },
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

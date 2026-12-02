@@ -27,6 +27,8 @@ const { review, newer, older } = Astro.props;
 const { Content } = await render(review);
 const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
 const cover = await getImage({ src: review.data.image, format: 'jpeg' });
+// The tagline alone is often a short joke; give search engines and link previews the context.
+const metaDescription = `${review.data.title} review (${review.data.rating}/10): ${review.data.description}`;
 
 // Structured data (schema.org Review) so search engines can show the rating in results.
 // Built from the frontmatter, so every review gets it automatically.
@@ -51,7 +53,7 @@ const structuredData = {
 const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
-<Base title={review.data.title} description={review.data.description} image={og.src}>
+<Base title={review.data.title} description={metaDescription} image={og.src}>
   <script slot="head" type="application/ld+json" is:inline set:html={structuredDataJson} />
   <article class="flex flex-col gap-6">
     <Banner>

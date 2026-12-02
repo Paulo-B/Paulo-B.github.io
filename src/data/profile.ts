@@ -42,7 +42,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/pjbento',
     github: 'https://github.com/Paulo-B',
   },
-  bio: 'DevOps Engineer focused on cloud infrastructure, Kubernetes, and open-source. Currently at xGeeks.',
+  bio: 'Senior DevOps Engineer focused on cloud infrastructure, Kubernetes, and open-source. Currently at Synvert Xgeeks.',
 };
 
 export const skills: Skill[] = [
