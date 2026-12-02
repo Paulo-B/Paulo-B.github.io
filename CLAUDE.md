@@ -15,7 +15,7 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
-| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
+| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/rss.xml` (review feed), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
@@ -59,6 +59,13 @@ Written review in Markdown.
 ```
 
 `rating` is 1–10 in steps of 0.5. Add `draft: true` to hide a review. The disclaimer ("personal opinions, not professional reviews") is shown automatically on every review page.
+
+The frontmatter also feeds, with no extra steps:
+- the RSS feed `/rss.xml` (`src/pages/rss.xml.ts`): `title`, `description`, `rating`, `date`;
+- the review's structured data (schema.org `Review` JSON-LD in `src/pages/game-reviews/[slug].astro`), which lets search engines show the rating in results.
+
+Keep `title` as the game's exact name, since search engines use it as the reviewed game. Drafts are left out of both.
+After deploying, check a new review with Google's Rich Results Test (https://search.google.com/test/rich-results).
 
 ### Review images
 

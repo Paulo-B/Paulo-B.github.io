@@ -42,7 +42,9 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteName} · Game Reviews`} href="/rss.xml" />
     <script is:inline data-goatcounter="https://paulo-b.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <slot name="head" />
   </head>
   <body>
     <a
@@ -56,7 +58,8 @@ const year = new Date().getFullYear();
     </main>
 
     <footer class="mx-auto max-w-site px-3 pb-8 text-center font-pixel text-[0.95rem] text-ink-dim sm:px-6">
-      © {year} {profile.name} · <a href="/credits/" class="underline underline-offset-2">Credits</a>
+      © {year} {profile.name} · <a href="/credits/" class="underline underline-offset-2">Credits</a> ·
+      <a href="/rss.xml" class="underline underline-offset-2">RSS</a>
     </footer>
   </body>
 </html>

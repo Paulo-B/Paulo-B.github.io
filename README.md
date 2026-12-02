@@ -36,6 +36,10 @@ message if an image doesn't meet these requirements (checked in `src/lib/reviews
 | `hero` | `src/assets/heroes/<slug>.jpg` | ≥ 1600px wide, ~3.1:1, no text | `.../steam/apps/<appid>/library_hero.jpg` (1920×620) |
 | `logo` | `src/assets/game-logos/<slug>.png` | transparent PNG, ≥ 400px wide | `.../steam/apps/<appid>/logo.png` |
 
+Each published review is added automatically to the RSS feed (`/rss.xml`) and gets schema.org `Review`
+structured data (title, rating, date, author) so search engines can show its rating. Both come from the
+frontmatter; drafts are left out.
+
 ## Credits
 
 Pixel art: [Tiny Overworld](https://ansimuz.itch.io/tiny-overworld) by ansimuz (CC0) and

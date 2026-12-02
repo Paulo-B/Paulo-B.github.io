@@ -7,6 +7,7 @@ import Banner from '../../components/Banner.astro';
 import StarRating from '../../components/StarRating.astro';
 import ReviewPager from '../../components/ReviewPager.astro';
 import { getReviews, formatDate, type Review } from '../../lib/reviews';
+import { profile } from '../../data/profile';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();
@@ -25,9 +26,33 @@ interface Props {
 const { review, newer, older } = Astro.props;
 const { Content } = await render(review);
 const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
+const cover = await getImage({ src: review.data.image, format: 'jpeg' });
+
+// Structured data (schema.org Review) so search engines can show the rating in results.
+// Built from the frontmatter, so every review gets it automatically.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  name: `${review.data.title} review`,
+  description: review.data.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  datePublished: review.data.date.toISOString(),
+  inLanguage: 'en-GB',
+  itemReviewed: {
+    '@type': 'VideoGame',
+    name: review.data.title,
+    image: new URL(cover.src, Astro.site).href,
+    applicationCategory: 'GameApplication',
+  },
+  reviewRating: { '@type': 'Rating', ratingValue: review.data.rating, bestRating: 10, worstRating: 1 },
+  author: { '@type': 'Person', name: profile.name, url: new URL('/', Astro.site).href },
+};
+// Escape "<" so review text can never close the <script> tag early.
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
 <Base title={review.data.title} description={review.data.description} image={og.src}>
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredDataJson} />
   <article class="flex flex-col gap-6">
     <Banner>
       <a href="/game-reviews/" class="font-pixel text-lg no-underline">◂ Back to the library</a>
