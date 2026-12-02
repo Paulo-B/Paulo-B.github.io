@@ -1,13 +1,19 @@
 // RSS feed of published game reviews, newest first. Built from the review frontmatter,
 // so every new review appears here automatically.
+// The feed names a WebSub hub; the deploy workflow pings that hub whenever the feed changes,
+// so subscribers (feed readers, and search engines that support WebSub) hear about it straight away.
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getReviews } from '../lib/reviews';
 import { profile } from '../data/profile';
 
+const WEBSUB_HUB = 'https://pubsubhubbub.appspot.com/';
+
 export async function GET(context: APIContext) {
   const reviews = await getReviews();
+  const self = new URL('/rss.xml', context.site).href;
   return rss({
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     title: "Paulo Bento's Lair · Game Reviews",
     description: `Personal game reviews by ${profile.name}.`,
     site: context.site!,
@@ -17,6 +23,10 @@ export async function GET(context: APIContext) {
       pubDate: review.data.date,
       link: `/game-reviews/${review.id}/`,
     })),
-    customData: '<language>en-gb</language>',
+    customData: [
+      '<language>en-gb</language>',
+      `<atom:link rel="self" type="application/rss+xml" href="${self}"/>`,
+      `<atom:link rel="hub" href="${WEBSUB_HUB}"/>`,
+    ].join(''),
   });
 }

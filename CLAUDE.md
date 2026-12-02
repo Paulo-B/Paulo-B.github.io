@@ -106,4 +106,5 @@ Always credit third-party assets (art, fonts, icons) on `src/pages/credits.astro
 ## Deployment
 
 Push to `main`. `.github/workflows/deploy.yml` builds with `withastro/action` (type check, schema check, link check) and deploys to GitHub Pages.
+If the built `rss.xml` differs from the live one, the deploy then pings the WebSub hub named in the feed (`https://pubsubhubbub.appspot.com/`), so feed readers and search engines hear about new reviews at once. If the hub URL changes, update it in both `src/pages/rss.xml.ts` and the workflow.
 GitHub repo setting **Pages → Source** must be **GitHub Actions**.

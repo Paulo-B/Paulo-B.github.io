@@ -23,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      feed-changed: ${{ steps.feed.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,6 +32,15 @@ jobs:
         uses: withastro/action@v6
         with:
           build-cmd: npm run build && npm run check:links
+      # Compare the new RSS feed with the live one, so the WebSub hub is only pinged when it changed.
+      - name: Check whether the RSS feed changed
+        id: feed
+        run: |
+          if curl -fsS https://paulo-b.github.io/rss.xml | cmp -s - dist/rss.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -42,3 +53,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      # Tell the WebSub hub named in rss.xml that the feed changed. A hub outage must not fail the deploy.
+      - name: Notify WebSub hub of the new feed
+        if: needs.build.outputs.feed-changed == 'true'
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST https://pubsubhubbub.appspot.com/ \
+            -d hub.mode=publish --data-urlencode hub.url=https://paulo-b.github.io/rss.xml \
+            -o /dev/null -w "WebSub hub answered HTTP %{http_code}\n"
