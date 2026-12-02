@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       feed-changed: ${{ steps.feed.outputs.changed }}
+      indexnow-key: ${{ steps.indexnow.outputs.key }}
+      indexnow-urls: ${{ steps.indexnow.outputs.urls }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -41,6 +43,10 @@ jobs:
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      # List pages that are new, changed or removed compared with the live site, for IndexNow.
+      - name: Find pages to submit to IndexNow
+        id: indexnow
+        run: node scripts/indexnow-changed.mjs
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -61,3 +67,19 @@ jobs:
           curl -fsS -X POST https://pubsubhubbub.appspot.com/ \
             -d hub.mode=publish --data-urlencode hub.url=https://paulo-b.github.io/rss.xml \
             -o /dev/null -w "WebSub hub answered HTTP %{http_code}\n"
+      # Tell Bing and the other IndexNow search engines which pages changed. Must not fail the deploy.
+      - name: Submit changed pages to IndexNow
+        if: needs.build.outputs.indexnow-urls != '' && needs.build.outputs.indexnow-urls != '[]'
+        continue-on-error: true
+        env:
+          KEY: ${{ needs.build.outputs.indexnow-key }}
+          URLS: ${{ needs.build.outputs.indexnow-urls }}
+        run: |
+          jq -n --arg key "$KEY" --argjson urls "$URLS" '{
+            host: "paulo-b.github.io",
+            key: $key,
+            keyLocation: ("https://paulo-b.github.io/" + $key + ".txt"),
+            urlList: $urls
+          }' | curl -fsS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @- \
+            -o /dev/null -w "IndexNow answered HTTP %{http_code}\n"

@@ -22,6 +22,7 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | `public/` | Favicons, manifest, skill/company logos (served as-is) |
 | `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
 | `scripts/check-links.mjs` | Verifies internal links in `dist/` |
+| `scripts/indexnow-changed.mjs` | Lists pages that changed versus the live site, for the IndexNow submission in the deploy workflow |
 
 ## How to Build Locally
 
@@ -107,4 +108,5 @@ Always credit third-party assets (art, fonts, icons) on `src/pages/credits.astro
 
 Push to `main`. `.github/workflows/deploy.yml` builds with `withastro/action` (type check, schema check, link check) and deploys to GitHub Pages.
 If the built `rss.xml` differs from the live one, the deploy then pings the WebSub hub named in the feed (`https://pubsubhubbub.appspot.com/`), so feed readers and search engines hear about new reviews at once. If the hub URL changes, update it in both `src/pages/rss.xml.ts` and the workflow.
+It also submits new, changed and removed pages to IndexNow (Bing, Yandex, Seznam and others): `scripts/indexnow-changed.mjs` compares the built pages with the live site, and the deploy job posts that list to `api.indexnow.org`. The key is `public/<key>.txt` (a random string, public by design); to replace it, delete that file and add a new one named after its content. Submissions show in Bing Webmaster Tools → IndexNow.
 GitHub repo setting **Pages → Source** must be **GitHub Actions**.
