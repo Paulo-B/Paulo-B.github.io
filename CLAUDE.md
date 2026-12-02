@@ -15,7 +15,7 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
-| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/rss.xml` (review feed), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
+| `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/privacy/`, `/rss.xml` (review feed), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
@@ -95,6 +95,10 @@ Build new pages from the existing pieces instead of copying markup: `Banner` for
 ## Credits
 
 Always credit third-party assets (art, fonts, icons) on `src/pages/credits.astro`, even when the license is CC0.
+
+## Privacy
+
+`src/pages/privacy.astro` describes everything the site loads from third parties (currently only GoatCounter). If you add a third-party script, font, embed or tracker, update that page too.
 
 ## Deployment
 
