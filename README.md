@@ -25,6 +25,14 @@ python3 scripts/make-favicon.py             # favicons
 npm run build && scripts/make-og-image.sh   # homepage link-preview image (needs Chrome)
 ```
 
+## Where things live
+
+- **Text and lists you edit** are in `src/content/`: reviews, the About text, the CV lists (`cv/*.yaml`),
+  credits (`credits.yaml`) and the privacy page sections (`privacy/*.md`). Each has a schema in
+  `src/content.config.ts`, so `npm run build` fails with a clear message on a missing field or file.
+- **Site settings** are in `src/data/`: the site name and owner details (`site.ts`) and the navigation (`nav.ts`).
+- **Pages** (`src/pages/`) and **components** (`src/components/`) only decide how things look.
+
 ## Adding a game review
 
 Each review is `src/content/reviews/<game-slug>.md` plus three images. The build fails with a clear

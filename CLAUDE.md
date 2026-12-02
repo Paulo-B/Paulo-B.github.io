@@ -8,20 +8,25 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | Path | Purpose |
 |---|---|
 | `astro.config.mjs` | Site URL, build format, Tailwind Vite plugin |
-| `src/data/site.ts` | Site name, short name and theme colour (page titles, RSS feed, web app manifest) |
+| `src/data/site.ts` | Site name, short name, theme colour, and `profile` (owner's name, role, location, social links; `bio` is the default meta description) |
 | `src/data/nav.ts` | Main navigation items (Home/Reviews) used by every banner |
-| `src/data/profile.ts` | Homepage content: name, role, social links, skills, experience, certifications, education; `bio` is the default meta description |
 | `src/content/reviews/` | Game reviews (one `.md` per review; filename = URL slug) |
 | `src/lib/paths.ts` | Reviews folder (`REVIEWS_DIR`) and review URL pattern (`reviewPath`), shared with `astro.config.mjs` |
 | `src/content/about.md` | About text shown on the homepage (`#about`) |
-| `src/content.config.ts` | Review frontmatter schema (build fails if a review doesn't match) |
+| `src/content/cv/*.yaml` | Homepage lists: `skills`, `experience`, `certifications`, `education`, `languages` (shown in file order) |
+| `src/content/credits.yaml` | `/credits/` page, grouped |
+| `src/content/privacy/*.md` | `/privacy/` page, one window per file (`title`, `order` frontmatter) |
+| `src/content.config.ts` | Schemas for every collection: reviews, CV lists, credits, privacy (build fails if a file doesn't match) |
+| `src/lib/collections.ts` | `getList()`: reads a YAML list collection in file order |
+| `src/lib/markdown-external-links.mjs` | Markdown plugin: links to other sites open in a new tab |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
+| `src/assets/logos/` | Skill, company, certification and school logos used by `src/content/cv/` |
 | `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/privacy/`, `/rss.xml` (review feed), `/site.webmanifest` (built from `src/data/site.ts`), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
 | `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
-| `public/` | Favicons, skill/company logos (served as-is) |
+| `public/` | Favicons, robots.txt, default link-preview image, IndexNow key (served as-is) |
 | `scripts/compose-map.py` | Regenerates `src/assets/pixel/overworld-map.png` from `assets-src/tiny-overworld/` |
 | `scripts/check-links.mjs` | Verifies internal links in `dist/` |
 | `scripts/indexnow-changed.mjs` | Lists pages that changed versus the live site, for the IndexNow submission in the deploy workflow |
@@ -87,7 +92,9 @@ Find the app id with `https://store.steampowered.com/api/storesearch/?term=<game
 
 ## How to Update Professional Info
 
-Edit `src/data/profile.ts` (typed — `npm run build` catches mistakes). Put new logos in `public/logos/` and reference them as `/logos/<file>`.
+Edit the YAML lists in `src/content/cv/` (skills, experience, certifications, education, languages); items show in file order. Each list has a schema in `src/content.config.ts`, so `npm run build` catches missing fields, bad URLs and missing logo files.
+Put new logos in `src/assets/logos/` and reference them from the YAML as `../../assets/logos/<file>`.
+Name, role, location, social links and bio are in `src/data/site.ts` (`profile`).
 
 ## Overworld Map
 
@@ -100,11 +107,11 @@ Build new pages from the existing pieces instead of copying markup: `Banner` for
 
 ## Credits
 
-Always credit third-party assets (art, fonts, icons) on `src/pages/credits.astro`, even when the license is CC0.
+Always credit third-party assets (art, fonts, icons) in `src/content/credits.yaml` (shown on `/credits/`), even when the license is CC0.
 
 ## Privacy
 
-`src/pages/privacy.astro` describes everything the site loads from third parties (currently only GoatCounter). If you add a third-party script, font, embed or tracker, update that page too.
+The `/privacy/` page (sections in `src/content/privacy/*.md`) describes everything the site loads from third parties (currently only GoatCounter). If you add a third-party script, font, embed or tracker, update those files too. The contact links in `questions.md` repeat the social links from `src/data/site.ts`; update both if they change.
 
 ## Deployment
 

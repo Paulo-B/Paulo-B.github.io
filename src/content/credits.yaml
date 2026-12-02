@@ -1,0 +1,54 @@
+# /credits/ page: one window per group, in this order.
+# Credit every third-party asset (art, fonts, icons), even CC0 ones.
+
+- group: Pixel art
+  items:
+    - name: Tiny Overworld
+      author: Luis Zuno (ansimuz)
+      url: https://ansimuz.itch.io/tiny-overworld
+      license: CC0
+      use: The homepage world map.
+    - name: Tiny RPG – Mana Soul GUI
+      author: Gabriel "tiopalada" Lima
+      url: https://tiopalada.itch.io/tiny-rpg-mana-soul-gui
+      license: CC0 1.0
+      use: Window frames, menu tab, icon slots and the pointing cursor.
+
+- group: Fonts
+  items:
+    - name: Pixelify Sans
+      author: Stefie Justprince
+      url: https://fonts.google.com/specimen/Pixelify+Sans
+      license: SIL Open Font License 1.1
+      use: Headings and menus.
+    - name: Literata
+      author: TypeTogether
+      url: https://fonts.google.com/specimen/Literata
+      license: SIL Open Font License 1.1
+      use: Body text.
+
+- group: Icons
+  items:
+    - name: Simple Icons
+      author: Simple Icons contributors
+      url: https://simpleicons.org
+      license: CC0 1.0
+      use: Ansible, Argo, Prometheus, LinkedIn and GitHub icons.
+
+- group: Built with
+  items:
+    - name: Astro
+      author: The Astro Technology Company
+      url: https://astro.build
+      license: MIT
+      use: Site framework.
+    - name: Tailwind CSS
+      author: Tailwind Labs
+      url: https://tailwindcss.com
+      license: MIT
+      use: Styling.
+    - name: GoatCounter
+      author: Martin Tournoij
+      url: https://www.goatcounter.com
+      license: EUPL 1.2
+      use: Privacy-friendly visitor stats.

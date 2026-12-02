@@ -1,0 +1,50 @@
+# Homepage "Skills" window, shown in this order.
+# logo: an image in src/assets/logos/ (the build fails if the file is missing).
+
+- title: Azure
+  logo: ../../assets/logos/azure.png
+  description: VMs, VNets, DNS zones, Private Link and endpoints, AKS, Container Apps and Function Apps.
+
+- title: AWS
+  logo: ../../assets/logos/aws.svg
+  description: EC2, ECS, EKS, VPC, ALB/NLB, Transit Gateway, Route 53 and more.
+
+- title: K8S
+  logo: ../../assets/logos/kubernetes.png
+  description: Building and running clusters across Rancher on-prem, EKS and AKS.
+
+- title: GitOps
+  logo: ../../assets/logos/argo.svg
+  description: Continuous delivery to Kubernetes with Argo CD and Flux CD.
+
+- title: CI/CD
+  logo: ../../assets/logos/git.svg
+  description: Reusable pipelines in GitLab CI, Azure DevOps and GitHub, plus Azure DevOps administration.
+
+- title: OpenTofu (Terraform)
+  logo: ../../assets/logos/terraform.svg
+  description: Infrastructure as code with OpenTofu and Terraform.
+
+- title: Ansible
+  logo: ../../assets/logos/ansible.svg
+  description: Automating server configuration and deployments with reusable playbooks.
+
+- title: Observability
+  logo: ../../assets/logos/prometheus.svg
+  description: Metrics, dashboards and alerting with Prometheus, Grafana and Datadog.
+
+- title: Linux & Windows Server
+  logo: ../../assets/logos/linux.svg
+  description: Administering and troubleshooting RHEL, Gentoo and Windows Server.
+
+- title: Python
+  logo: ../../assets/logos/python.svg
+  description: Automation and tooling scripts.
+
+- title: Go
+  logo: ../../assets/logos/go.png
+  description: Smaller tools and personal projects.
+
+- title: Bash
+  logo: ../../assets/logos/bash.svg
+  description: Everyday scripting — until it gets complicated, then Python.

@@ -7,7 +7,7 @@ import Banner from '../../components/Banner.astro';
 import StarRating from '../../components/StarRating.astro';
 import ReviewPager from '../../components/ReviewPager.astro';
 import { getReviews, formatDate, type Review } from '../../lib/reviews';
-import { profile } from '../../data/profile';
+import { profile } from '../../data/site';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();

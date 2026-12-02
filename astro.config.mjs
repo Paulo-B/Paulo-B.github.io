@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
 import { REVIEWS_DIR, reviewPath } from './src/lib/paths';
+import { satteri } from '@astrojs/markdown-satteri';
+import { externalLinks } from './src/lib/markdown-external-links.mjs';
 
 const site = 'https://paulo-b.github.io';
 
@@ -33,5 +35,6 @@ export default defineConfig({
       },
     }),
   ],
+  markdown: { processor: satteri({ hastPlugins: externalLinks }) },
   vite: { plugins: [tailwindcss()] },
 });

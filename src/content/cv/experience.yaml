@@ -1,0 +1,21 @@
+# Homepage "Experience" window. Newest company first, and newest role first within each company.
+# The first role of the first company is marked as the active quest.
+
+- company: Synvert Xgeeks
+  note: formerly xGeeks # optional extra line under the company name
+  logo: ../../assets/logos/xgeeks.svg
+  roles:
+    - title: Senior DevOps Engineer
+      duration: January 2025 - Present
+    - title: DevOps Engineer
+      duration: January 2024 - January 2025
+
+- company: Eurotux
+  logo: ../../assets/logos/eurotux.png
+  roles:
+    - title: System Administrator / DevOps Engineer
+      duration: March 2022 - January 2024
+    - title: Junior System Administrator / Junior DevOps Engineer
+      duration: July 2021 - March 2022
+    - title: Intern
+      duration: October 2020 - July 2021

@@ -6,7 +6,16 @@ import OverworldMap from '../components/OverworldMap.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Banner from '../components/Banner.astro';
 import { Content as AboutText } from '../content/about.md';
-import { profile, skills, experience, certifications, education, languages } from '../data/profile';
+import { profile } from '../data/site';
+import { getList } from '../lib/collections';
+
+const [skills, experience, certifications, education, languages] = await Promise.all([
+  getList('skills'),
+  getList('experience'),
+  getList('certifications'),
+  getList('education'),
+  getList('languages'),
+]);
 
 const locations = [
   { label: 'About', href: '#about', x: 70.7, y: 14, glow: { x: 70.7, y: 30.2, size: 26 } },
@@ -56,7 +65,7 @@ const locations = [
             education.map((e) => (
               <li class="flex items-center gap-4">
                 <img
-                  src={e.image}
+                  src={e.image.src}
                   alt={`${e.academy} logo`}
                   width="64"
                   height="64"
@@ -81,7 +90,7 @@ const locations = [
         {
           skills.map((s) => (
             <li class="pixel-card flex gap-3">
-              <img src={s.logo} alt={`${s.title} icon`} width="40" height="40" class="h-10 w-10 shrink-0 object-contain" loading="lazy" />
+              <img src={s.logo.src} alt={`${s.title} icon`} width="40" height="40" class="h-10 w-10 shrink-0 object-contain" loading="lazy" />
               <div>
                 <h3 class="text-lg text-gold-soft">{s.title}</h3>
                 <p class="text-sm leading-snug text-ink-dim">{s.description}</p>
@@ -99,7 +108,7 @@ const locations = [
           experience.map((employer, i) => (
             <li class="pixel-card flex gap-4">
               <img
-                src={employer.logo}
+                src={employer.logo.src}
                 alt={`${employer.company} logo`}
                 width="56"
                 height="56"
@@ -138,7 +147,7 @@ const locations = [
                 target="_blank"
                 rel="noopener"
               >
-                <img src={c.image} alt={`${c.title.split(" - ")[0]} certification badge`} width="72" height="72" class="h-18 w-18 shrink-0" loading="lazy" />
+                <img src={c.image.src} alt={`${c.title.split(" - ")[0]} certification badge`} width="72" height="72" class="h-18 w-18 shrink-0" loading="lazy" />
                 <span>
                   <span class="block font-pixel text-[0.95rem] text-gold">◆ Achievement unlocked</span>
                   <span class="font-pixel text-lg">{c.title}</span>

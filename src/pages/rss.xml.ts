@@ -5,8 +5,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getReviews, reviewUrl } from '../lib/reviews';
-import { profile } from '../data/profile';
-import { site } from '../data/site';
+import { profile, site } from '../data/site';
 
 const WEBSUB_HUB = 'https://pubsubhubbub.appspot.com/';
 
