@@ -39,6 +39,14 @@ async function live(url) {
   return res.ok ? res.text() : null;
 }
 
+/**
+ * Built assets have a content hash in their file name (/_astro/index.Ab12Cd34.css,
+ * /_astro/control.DBZHfB_B_1xjhbq.jpeg). A style change gives the shared stylesheet a new hash, which
+ * would make every page look changed. Dropping the hashes means only changes to a page itself count.
+ */
+const withoutAssetHashes = (html) =>
+  html.replace(/(\/_astro\/[^"'\s/]+?)\.[A-Za-z0-9_-]{8}[^"'\s/.]*\.([a-z0-9]+)/gi, '$1.$2');
+
 const key = await findKey();
 const built = await sitemapUrls((url) => readFile(new URL(`.${new URL(url).pathname}`, DIST), 'utf8'));
 const published = await sitemapUrls(async (url) => (await live(url)) ?? '').catch(() => []);
@@ -46,7 +54,7 @@ const published = await sitemapUrls(async (url) => (await live(url)) ?? '').catc
 const changed = [];
 for (const url of built) {
   const [now, before] = await Promise.all([readFile(builtPath(url), 'utf8'), live(url)]);
-  if (now !== before) changed.push(url);
+  if (before === null || withoutAssetHashes(now) !== withoutAssetHashes(before)) changed.push(url);
 }
 const removed = published.filter((url) => !built.includes(url));
 const urls = [...changed, ...removed];
