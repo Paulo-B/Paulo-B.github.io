@@ -25,7 +25,10 @@ interface Props {
 }
 const { review, newer, older } = Astro.props;
 const { Content } = await render(review);
-const og = await getImage({ src: review.data.hero, width: 1200, format: 'jpeg' });
+// Link-preview image: the hero cropped to the standard 1.91:1 preview shape (1200×630, or the hero's height if
+// it is shorter; images are never enlarged). `entropy` is sharp's smart crop: it keeps the most detailed area,
+// so subjects placed off-centre in the hero (Control, Mixtape) stay in the preview.
+const og = await getImage({ src: review.data.hero, width: 1200, height: 630, fit: 'cover', position: 'entropy', format: 'jpeg' });
 const cover = await getImage({ src: review.data.image, format: 'jpeg' });
 // The tagline alone is often a short joke; give search engines and link previews the context.
 const metaDescription = `${review.data.title} review (${review.data.rating}/10): ${review.data.description}`;
@@ -82,9 +85,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         </div>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-sea-deep/80 px-4 py-3 sm:px-6">
           <StarRating rating={review.data.rating} />
-          <time class="font-pixel text-[0.95rem] text-ink-dim" datetime={review.data.date.toISOString()}>
-            {formatDate(review.data.date)}
-          </time>
+          <p class="font-pixel text-[0.95rem] text-ink-dim">
+            Published <time datetime={review.data.date.toISOString()}>{formatDate(review.data.date)}</time> · by
+            {' '}{profile.name}
+          </p>
           <p class="text-lg italic sm:ml-auto">“{review.data.description}”</p>
         </div>
       </div>

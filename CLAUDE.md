@@ -64,7 +64,8 @@ The frontmatter also feeds, with no extra steps:
 - the RSS feed `/rss.xml` (`src/pages/rss.xml.ts`): `title`, `description`, `rating`, `date`;
 - the review's structured data (schema.org `Review` JSON-LD in `src/pages/game-reviews/[slug].astro`), which lets search engines show the rating in results;
 - the page's meta description, `"<title> review (<rating>/10): <description>"` (same file);
-- the sitemap `<lastmod>` for the review and the library page, from `date` (`astro.config.mjs`).
+- the sitemap `<lastmod>` for the review and the library page, from `date` (`astro.config.mjs`);
+- the link-preview image (`og:image`) used by search engines and social networks: a 1.91:1 crop of `hero` (1200×630, or 1200×620 for a 620px-tall Steam hero), generated at build time. It keeps about 60% of the hero's width and uses a smart crop (sharp `entropy`) that follows the most detailed area, so off-centre subjects are kept. Nothing to add by hand; after `npm run build`, open the `og:image` URL from `dist/game-reviews/<slug>/index.html` to check it.
 
 Keep `title` as the game's exact name, since search engines use it as the reviewed game. Drafts are left out of both.
 After deploying, check a new review with Google's Rich Results Test (https://search.google.com/test/rich-results).
@@ -76,7 +77,7 @@ All three are required and checked at build time (`src/lib/reviews.ts`) — a wr
 | Field | Used for | Requirement | Where to get it (Steam, replace `<appid>`) |
 |---|---|---|---|
 | `image` | Library catalogue card | ≥ 460px wide (616×353 ideal) | `https://cdn.cloudflare.steamstatic.com/steam/apps/<appid>/capsule_616x353.jpg` (fallback: `header.jpg`, 460×215) |
-| `hero` | Full-width review header | ≥ 1600px wide, ~3.1:1 ratio, **no text** | `.../steam/apps/<appid>/library_hero.jpg` (1920×620) |
+| `hero` | Full-width review header, and the link-preview image | ≥ 1600px wide, ~3.1:1 ratio, **no text** | `.../steam/apps/<appid>/library_hero.jpg` (1920×620) |
 | `logo` | Game logo over the hero | Transparent PNG, ≥ 400px wide | `.../steam/apps/<appid>/logo.png` |
 
 Find the app id with `https://store.steampowered.com/api/storesearch/?term=<game name>&cc=us` (the `id` field), or from the game's Steam store URL. Game art belongs to its publishers (noted on `/credits/`).
