@@ -60,7 +60,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
         <div class="relative">
           <Image
             src={review.data.hero}
-            alt=""
+            alt={`${review.data.title} key art`}
             widths={[800, 1400, 1920]}
             sizes="(min-width: 1400px) 1400px, 100vw"
             class="aspect-[2/1] w-full object-cover sm:aspect-[1920/620]"
