@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
+import { copyFile } from 'node:fs/promises';
 import { REVIEWS_DIR, reviewPath } from './src/lib/paths';
 import { satteri } from '@astrojs/markdown-satteri';
 import { externalLinks } from './src/lib/markdown-external-links.mjs';
@@ -34,6 +35,16 @@ export default defineConfig({
         return date ? { ...item, lastmod: date.toISOString() } : item;
       },
     }),
+    // /sitemap.xml: the conventional path, identical to the plugin's sitemap-index.xml.
+    // Must come after sitemap() so the index exists when this runs.
+    {
+      name: 'sitemap-xml-alias',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          await copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+        },
+      },
+    },
   ],
   markdown: { processor: satteri({ hastPlugins: externalLinks }) },
   vite: { plugins: [tailwindcss()] },
