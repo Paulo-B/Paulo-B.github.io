@@ -8,6 +8,7 @@ import StarRating from '../../components/StarRating.astro';
 import ReviewPager from '../../components/ReviewPager.astro';
 import { getReviews, formatDate, type Review } from '../../lib/reviews';
 import { profile } from '../../data/site';
+import { person, toJsonLd } from '../../lib/structured-data';
 
 export async function getStaticPaths() {
   const reviews = await getReviews();
@@ -50,13 +51,24 @@ const structuredData = {
     applicationCategory: 'GameApplication',
   },
   reviewRating: { '@type': 'Rating', ratingValue: review.data.rating, bestRating: 10, worstRating: 1 },
-  author: { '@type': 'Person', name: profile.name, url: new URL('/', Astro.site).href },
+  author: person(Astro.site!),
 };
-// Escape "<" so review text can never close the <script> tag early.
-const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+const structuredDataJson = toJsonLd(structuredData);
+const ogImage = {
+  src: og.src,
+  width: Number(og.attributes.width),
+  height: Number(og.attributes.height),
+  alt: `${review.data.title} key art`,
+};
 ---
 
-<Base title={review.data.title} description={metaDescription} image={og.src}>
+<Base
+  title={review.data.title}
+  description={metaDescription}
+  image={ogImage}
+  type="article"
+  published={review.data.date}
+>
   <script slot="head" type="application/ld+json" is:inline set:html={structuredDataJson} />
   <article class="flex flex-col gap-6">
     <Banner>

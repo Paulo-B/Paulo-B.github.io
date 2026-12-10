@@ -17,6 +17,7 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | `src/content/credits.yaml` | `/credits/` page, grouped |
 | `src/content/privacy/*.md` | `/privacy/` page, one window per file (`title`, `order` frontmatter) |
 | `src/content.config.ts` | Schemas for every collection: reviews, CV lists, credits, privacy (build fails if a file doesn't match) |
+| `src/lib/structured-data.ts` | JSON-LD helpers: the shared `Person` node (same `@id` on the homepage profile and review authors) and safe serialisation |
 | `src/lib/collections.ts` | `getList()`: reads a YAML list collection in file order |
 | `src/lib/markdown-external-links.mjs` | Markdown plugin: links to other sites open in a new tab |
 | `src/assets/covers/` | Review cover images (optimised automatically at build) |
@@ -72,6 +73,7 @@ The frontmatter also feeds, with no extra steps:
 - the RSS feed `/rss.xml` (`src/pages/rss.xml.ts`): `title`, `description`, `rating`, `date`;
 - the review's structured data (schema.org `Review` JSON-LD in `src/pages/game-reviews/[slug].astro`), which lets search engines show the rating in results;
 - the page's meta description, `"<title> review (<rating>/10): <description>"` (same file);
+- the Open Graph `article` tags (`og:type` = `article`, `article:published_time` from `date`);
 - the sitemap `<lastmod>` for the review and the library page, from `date` (`astro.config.mjs`);
 - the link-preview image (`og:image`) used by search engines and social networks: a 1.91:1 crop of `hero` (1200×630, or 1200×620 for a 620px-tall Steam hero), generated at build time. It keeps about 60% of the hero's width and uses a smart crop (sharp `entropy`) that follows the most detailed area, so off-centre subjects are kept. Nothing to add by hand; after `npm run build`, open the `og:image` URL from `dist/game-reviews/<slug>/index.html` to check it.
 
