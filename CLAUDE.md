@@ -71,7 +71,7 @@ Written review in Markdown.
 
 The frontmatter also feeds, with no extra steps:
 - the RSS feed `/rss.xml` (`src/pages/rss.xml.ts`): `title`, `description`, `rating`, `date`;
-- the review's structured data (schema.org `Review` JSON-LD in `src/pages/game-reviews/[slug].astro`), which lets search engines show the rating in results;
+- the review's structured data (schema.org JSON-LD in `src/pages/game-reviews/[slug].astro`): a `Review`, which lets search engines show the rating in results, and a `BreadcrumbList` (Home › Game Reviews › `title`);
 - the page's meta description, `"<title> review (<rating>/10): <description>"` (same file);
 - the Open Graph `article` tags (`og:type` = `article`, `article:published_time` from `date`);
 - the sitemap `<lastmod>` for the review and the library page, from `date` (`astro.config.mjs`);

@@ -34,14 +34,15 @@ const cover = await getImage({ src: review.data.image, format: 'jpeg' });
 // The tagline alone is often a short joke; give search engines and link previews the context.
 const metaDescription = `${review.data.title} review (${review.data.rating}/10): ${review.data.description}`;
 
-// Structured data (schema.org Review) so search engines can show the rating in results.
-// Built from the frontmatter, so every review gets it automatically.
-const structuredData = {
-  '@context': 'https://schema.org',
+// Structured data, built from the frontmatter so every review gets it automatically:
+// - Review, so search engines can show the rating in results;
+// - BreadcrumbList (Home › Game Reviews › <title>), shown by Google above the title on desktop results.
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const reviewData = {
   '@type': 'Review',
   name: `${review.data.title} review`,
   description: review.data.description,
-  url: new URL(Astro.url.pathname, Astro.site).href,
+  url: pageUrl,
   datePublished: review.data.date.toISOString(),
   inLanguage: 'en-GB',
   itemReviewed: {
@@ -53,7 +54,15 @@ const structuredData = {
   reviewRating: { '@type': 'Rating', ratingValue: review.data.rating, bestRating: 10, worstRating: 1 },
   author: person(Astro.site!),
 };
-const structuredDataJson = toJsonLd(structuredData);
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Game Reviews', item: new URL('/game-reviews/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: review.data.title },
+  ],
+};
+const structuredDataJson = toJsonLd({ '@context': 'https://schema.org', '@graph': [reviewData, breadcrumbs] });
 const ogImage = {
   src: og.src,
   width: Number(og.attributes.width),
