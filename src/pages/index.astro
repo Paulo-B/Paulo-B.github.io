@@ -5,6 +5,7 @@ import MenuList from '../components/MenuList.astro';
 import OverworldMap from '../components/OverworldMap.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Banner from '../components/Banner.astro';
+import LatestReviews from '../components/LatestReviews.astro';
 import { Content as AboutText } from '../content/about.md';
 import { profile, site } from '../data/site';
 import { getList } from '../lib/collections';
@@ -186,5 +187,7 @@ const locations = [
         }
       </ul>
     </Window>
+
+    <LatestReviews />
   </div>
 </Base>

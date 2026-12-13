@@ -24,7 +24,7 @@ Original design spec (historical): `docs/superpowers/specs/2026-11-28-astro-16bi
 | `src/assets/pixel/` | Map image, window frames, cursor sprite |
 | `src/assets/logos/` | Skill, company, certification and school logos used by `src/content/cv/` |
 | `src/pages/` | Routes: `/`, `/game-reviews/`, `/game-reviews/<slug>/`, `/credits/`, `/privacy/`, `/rss.xml` (review feed), `/sitemap.xml` (copy of the generated `sitemap-index.xml`, made in astro.config.mjs), `/site.webmanifest` (built from `src/data/site.ts`), `404`; `/about/` redirects to `/#about` (astro.config.mjs) |
-| `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `SocialLinks` |
+| `src/components/` | `Banner` (top window of every page; nav hangs as a tab on its top edge), `MenuList` (vertical/horizontal RPG menu), `Window`, `OverworldMap`, `StarRating`, `ReviewCatalogue`, `LatestReviews` (homepage "Load Game" window: newest 3 reviews), `SocialLinks` |
 | `src/layouts/Base.astro` | `<head>`, footer (navigation lives in each page's banner) |
 | `src/styles/global.css` | Design tokens (`@theme`), window frames, cursor, shared `.pixel-tab` / `.pixel-slot` / `.pixel-card`, prose styles |
 | `public/` | Favicons, robots.txt, default link-preview image, IndexNow key (served as-is) |
