@@ -11,7 +11,7 @@ rating: 8
 
 ## Introduction
 
-World of Goo 2 is a sequel to the 2008 game with the same name, it is a game solely about putting balls into a hole. Let me rephrase, it's a game where you create a structure to reach a pipe at the end that will suck your balls. Ok, that's not better... Let's try again, you have balls, pipes, sucking and fluids and you... Ok, jokes aside. The game is created by the same studio 2D Boy and now with the help of Tomorrow Corporation, which is basically another studio with the same indie developers as the first one, or almost the same. You can even see the same art style from the World of Goo series in the Tomorrow Corporation games that include great titles like Human Resource Machine and 7 Billion Humans that are both also puzzle games but less physics and more programming-like puzzles.
+[World of Goo 2](https://store.steampowered.com/app/3385670/) is a sequel to the 2008 game with the same name, it is a game solely about putting balls into a hole. Let me rephrase, it's a game where you create a structure to reach a pipe at the end that will suck your balls. Ok, that's not better... Let's try again, you have balls, pipes, sucking and fluids and you... Ok, jokes aside. The game is created by the same studio [2D Boy](https://2dboy.com/) and now with the help of [Tomorrow Corporation](https://tomorrowcorporation.com/), which is basically another studio with the same indie developers as the first one, or almost the same. You can even see the same art style from the World of Goo series in the Tomorrow Corporation games that include great titles like Human Resource Machine and 7 Billion Humans that are both also puzzle games but less physics and more programming-like puzzles.
 
 ## Gameplay
 

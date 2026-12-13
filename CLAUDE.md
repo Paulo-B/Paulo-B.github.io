@@ -103,6 +103,15 @@ Own screenshots go in `src/assets/screenshots/<slug>/` and are placed in the tex
 
 Astro optimises them (WebP, lazy-loaded, several sizes via `image.layout: 'constrained'` in `astro.config.mjs`). Screenshots are as wide as the text column; use landscape images, with text between every two. Always write alt text.
 
+### Links in the text
+
+When editing or reviewing a review's text, check for these links and propose the missing ones (with the URLs found):
+- the game's name → its Steam store page (or main store if not on Steam), at the first mention;
+- the developer studio → the developer's own website (not the publisher's, not the game's site), at the first mention; if the review never names the game, link "this game" at its first mention;
+- other relevant references a reader would check (demo, soundtrack, a source for a fact or quote).
+
+Do **not** link other games mentioned in passing (comparisons like "like Omori"), don't link prices, and don't link the same target twice.
+
 ## How to Update Professional Info
 
 Edit the YAML lists in `src/content/cv/` (skills, experience, certifications, education, languages); items show in file order. Each list has a schema in `src/content.config.ts`, so `npm run build` catches missing fields, bad URLs and missing logo files.

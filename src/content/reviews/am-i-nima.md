@@ -8,7 +8,7 @@ logo: "../../assets/game-logos/am-i-nima.png"
 rating: 9
 ---
 
-I... do not really know where to start. I just do not. "Am I Nima" is a unique game in its own way. I am no movie or series expert, and I know, from doing my research, that one of the game's motifs is a well-known trope, but naming it would be a spoiler. I cannot say much more because, well, spoilers, and I want to keep this as spoiler-free as possible. Which is, in its own nature, a problem, because it is a story-driven game, a visual novel if you wanna call it. The main selling points are the words, interactions and characters of this psychological horror game made by HO! Games, a Vancouver-based studio with Canadian-Bruneian developers.
+I... do not really know where to start. I just do not. "[Am I Nima](https://store.steampowered.com/app/3224600/)" is a unique game in its own way. I am no movie or series expert, and I know, from doing my research, that one of the game's motifs is a well-known trope, but naming it would be a spoiler. I cannot say much more because, well, spoilers, and I want to keep this as spoiler-free as possible. Which is, in its own nature, a problem, because it is a story-driven game, a visual novel if you wanna call it. The main selling points are the words, interactions and characters of this psychological horror game made by [HO! Games](https://hogames.ca/), a Vancouver-based studio with Canadian-Bruneian developers.
 
 *Side note: this game is intended for mature audiences and deals with heavy themes: emotional abuse, child abuse, animal abuse, violence, self-harm, suicidal thoughts, torture, derealization, mention of eating disorders and needles. If any of these are sensitive for you, think twice before playing.*
 

@@ -65,6 +65,19 @@ as a paragraph of its own. An italic line right below it becomes its caption:
 They are converted to WebP in several sizes (phones download a smaller one) and lazy-loaded, and shown as wide
 as the text in a gold frame. Use landscape screenshots; never put two screenshots one right after the other.
 
+### Links in the text
+
+Link, the first time each one is mentioned:
+
+- the game's name → its Steam store page (or its main store if it is not on Steam);
+- the developer studio → its own website (if the review never names the game, link "this game" instead);
+- anything else a reader would want to check: a demo, the soundtrack, a source for a fact or quote.
+
+Link each page only once (the price is not linked; the game's name already leads to the store page).
+Use the developer's own website, not the publisher's or the game's. Do not link other games that are only
+mentioned in passing (comparisons such as "like Omori").
+Links to other sites open in a new tab automatically.
+
 ## Credits
 
 Pixel art: [Tiny Overworld](https://ansimuz.itch.io/tiny-overworld) by ansimuz (CC0) and
