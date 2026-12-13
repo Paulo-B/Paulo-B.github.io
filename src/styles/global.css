@@ -232,5 +232,16 @@
   .prose-pixel code {
     @apply rounded bg-black/30 px-1 py-0.5 text-[0.95em];
   }
+  /* Screenshots: an image on its own paragraph, as wide as the text and framed like the cover art.
+     An italic line right below it (same paragraph) is its caption. */
+  .prose-pixel p:has(> img) {
+    @apply my-6 text-center;
+  }
+  .prose-pixel p > img {
+    @apply block h-auto w-full border-2 border-gold;
+  }
+  .prose-pixel p:has(> img) > em {
+    @apply mt-2 block font-pixel text-[0.95rem] not-italic text-ink-dim;
+  }
 }
 

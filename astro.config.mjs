@@ -46,6 +46,8 @@ export default defineConfig({
       },
     },
   ],
+  // Screenshots in review Markdown get several sizes (srcset), so phones download a smaller file.
+  image: { layout: 'constrained' },
   markdown: { processor: satteri({ hastPlugins: externalLinks }) },
   vite: { plugins: [tailwindcss()] },
 });

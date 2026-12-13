@@ -52,6 +52,19 @@ Each published review is added automatically to the RSS feed (`/rss.xml`) and ge
 structured data (title, rating, date, author) so search engines can show its rating. Both come from the
 frontmatter; drafts are left out.
 
+### Screenshots (optional)
+
+Put your own screenshots in `src/assets/screenshots/<slug>/` and add each one where it belongs in the text,
+as a paragraph of its own. An italic line right below it becomes its caption:
+
+```markdown
+![What the screenshot shows, for screen readers](../../assets/screenshots/<slug>/01.jpg)
+*Optional caption.*
+```
+
+They are converted to WebP in several sizes (phones download a smaller one) and lazy-loaded, and shown as wide
+as the text in a gold frame. Use landscape screenshots; never put two screenshots one right after the other.
+
 ## Credits
 
 Pixel art: [Tiny Overworld](https://ansimuz.itch.io/tiny-overworld) by ansimuz (CC0) and

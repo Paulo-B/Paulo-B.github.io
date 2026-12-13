@@ -92,6 +92,17 @@ All three are required and checked at build time (`src/lib/reviews.ts`) — a wr
 
 Find the app id with `https://store.steampowered.com/api/storesearch/?term=<game name>&cc=us` (the `id` field), or from the game's Steam store URL. Game art belongs to its publishers (noted on `/credits/`).
 
+### Screenshots in the text (optional)
+
+Own screenshots go in `src/assets/screenshots/<slug>/` and are placed in the text as a paragraph of their own; an italic line right below becomes the caption (styled in `global.css`, `.prose-pixel p:has(> img)`):
+
+```markdown
+![Alt text describing the screenshot](../../assets/screenshots/<slug>/01.jpg)
+*Optional caption.*
+```
+
+Astro optimises them (WebP, lazy-loaded, several sizes via `image.layout: 'constrained'` in `astro.config.mjs`). Screenshots are as wide as the text column; use landscape images, with text between every two. Always write alt text.
+
 ## How to Update Professional Info
 
 Edit the YAML lists in `src/content/cv/` (skills, experience, certifications, education, languages); items show in file order. Each list has a schema in `src/content.config.ts`, so `npm run build` catches missing fields, bad URLs and missing logo files.
